@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조직 및 임원 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero { background: linear-gradient(135deg,#1a3a6b,#2a5298); color:#fff; padding:30px 0; }
+.page-hero h1 { font-size:24px; font-weight:bold; }
+.page-hero .breadcrumb { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; }
+.sub-nav { display:flex; gap:0; border-bottom:2px solid #1a3a6b; margin:24px 0 0; }
+.sub-nav a { padding:9px 20px; font-size:13px; color:#555; border:1px solid #ddd; border-bottom:none; margin-right:3px; border-radius:3px 3px 0 0; background:#f7f7f7; }
+.sub-nav a.active { background:#1a3a6b; color:#fff; border-color:#1a3a6b; font-weight:bold; }
+.sub-nav a:hover:not(.active) { background:#e8f0fc; color:#1a3a6b; }
+.sub-content { background:#fff; border-radius:0 6px 6px 6px; padding:32px; margin-bottom:24px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+
+/* ── 조직도 ── */
+.org-title { text-align:center; font-size:26px; font-weight:bold; color:#1a1a5e; margin-bottom:6px; }
+.org-term { display:inline-block; border:1.5px solid #1a1a5e; border-radius:20px; padding:4px 20px; font-size:13px; color:#1a1a5e; margin-bottom:28px; }
+.org-chart { display:flex; flex-direction:column; align-items:center; gap:0; }
+
+/* 박스 공통 */
+.ob { border-radius:6px; text-align:center; }
+.ob-title { font-size:13px; font-weight:bold; color:#fff; padding:8px 16px; border-radius:4px 4px 0 0; }
+.ob-body { font-size:14px; padding:10px 20px; }
+
+/* 편집위원장 */
+.ob-chief { border:2px solid #1a1a5e; border-radius:6px; min-width:240px; }
+.ob-chief .ob-title { background:#1a1a5e; }
+.ob-chief .ob-body { font-size:15px; font-weight:bold; color:#1a1a5e; }
+.ob-chief .ob-body em { font-style:normal; font-weight:normal; font-size:13px; color:#555; margin-left:6px; }
+
+/* 편집위원회 */
+.ob-committee { border:2px solid #2a5298; border-radius:6px; min-width:160px; }
+.ob-committee .ob-title { background:#2a5298; }
+
+/* 연결선 */
+.connector-v { width:2px; height:24px; background:#aaa; }
+.connector-h-wrap { display:flex; align-items:flex-start; justify-content:center; width:100%; position:relative; margin-bottom:0; }
+.connector-h { height:2px; background:#aaa; position:absolute; top:0; }
+.region-cols { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:0; }
+
+/* 지역 카드 */
+.region-card { border-radius:6px; min-width:148px; max-width:170px; flex:1; }
+.rc-head { color:#fff; font-size:14px; font-weight:bold; padding:9px 12px; border-radius:4px 4px 0 0; text-align:center; }
+.rc-body { border:1.5px solid; border-top:none; border-radius:0 0 6px 6px; padding:10px 12px; }
+.rc-item { font-size:12px; color:#333; padding:5px 0; border-bottom:1px dashed #e0e0e0; display:flex; align-items:baseline; gap:6px; line-height:1.5; }
+.rc-item:last-child { border-bottom:none; }
+.rc-item::before { content:"•"; color:inherit; flex-shrink:0; }
+.rc-name { font-weight:bold; white-space:nowrap; }
+.rc-affil { font-size:11px; color:#666; }
+
+/* 해외 카드 (하단 가운데) */
+.overseas-wrap { margin-top:24px; display:flex; flex-direction:column; align-items:center; }
+.ob-overseas { border:2px solid #3a6bc8; border-radius:6px; min-width:380px; max-width:460px; }
+.ob-overseas .ob-title { background:#3a6bc8; }
+.overseas-items { padding:10px 20px 14px; }
+.overseas-item { font-size:13px; padding:6px 0; border-bottom:1px dashed #e0e0e0; display:flex; gap:10px; align-items:baseline; }
+.overseas-item:last-child { border-bottom:none; }
+.overseas-item::before { content:"•"; color:#3a6bc8; }
+.overseas-name { font-weight:bold; white-space:nowrap; }
+.overseas-affil { font-size:12px; color:#555; }
+
+/* 색상 */
+.seoul .rc-head     { background:#1a5276; }  .seoul .rc-body     { border-color:#1a5276; }
+.gyeonggi .rc-head  { background:#1a7a65; }  .gyeonggi .rc-body  { border-color:#1a7a65; }
+.gangwon .rc-head   { background:#5a7a2a; }  .gangwon .rc-body   { border-color:#5a7a2a; }
+.chungcheong .rc-head { background:#7a3a8a; } .chungcheong .rc-body { border-color:#7a3a8a; }
+.daegu .rc-head     { background:#a05a20; }  .daegu .rc-body     { border-color:#a05a20; }
+.jeolla .rc-head    { background:#b8860b; }  .jeolla .rc-body    { border-color:#b8860b; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="논문 제목, 저자, 키워드 검색">
+        <button aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="editorial.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="join.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>조직 및 임원</h1>
+    <p class="breadcrumb">HOME &rsaquo; 학회안내 &rsaquo; 조직 및 임원</p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="sub-nav">
+      <a href="greeting.html">학회장 인사말</a>
+      <a href="organization.html" class="active">조직 및 임원</a>
+      <a href="contact.html">오시는 길</a>
+    </div>
+
+    <div class="sub-content">
+      <div class="org-title">한국부동산정책학 편집위원회</div>
+      <div style="text-align:center;margin-bottom:28px;">
+        <span class="org-term">임기 : 2025.01.01 ~ 2026.12.31</span>
+      </div>
+
+      <div class="org-chart">
+        <!-- 편집위원장 -->
+        <div class="ob ob-chief">
+          <div class="ob-title">편집위원장</div>
+          <div class="ob-body">전 재 범<em>강원대학교 교수</em></div>
+        </div>
+
+        <div class="connector-v"></div>
+
+        <!-- 편집위원회 -->
+        <div class="ob ob-committee">
+          <div class="ob-title">편집위원회</div>
+        </div>
+
+        <div class="connector-v"></div>
+
+        <!-- 지역 카드 6개 -->
+        <div class="region-cols">
+
+          <!-- 서울 -->
+          <div class="region-card seoul">
+            <div class="rc-head">서울</div>
+            <div class="rc-body">
+              <div class="rc-item"><span class="rc-name">고 진 수</span><span class="rc-affil">광운대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">김 준 형</span><span class="rc-affil">명지대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">김 형 규</span><span class="rc-affil">홍익대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">박 동 하</span><span class="rc-affil">건국대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">박 윤 미</span><span class="rc-affil">서울대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">우 아 영</span><span class="rc-affil">한양대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">원 재 웅</span><span class="rc-affil">경희대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">전 희 정</span><span class="rc-affil">성균관대학교 교수</span></div>
+            </div>
+          </div>
+
+          <!-- 경기·인천 -->
+          <div class="region-card gyeonggi">
+            <div class="rc-head">경기 · 인천</div>
+            <div class="rc-body">
+              <div class="rc-item"><span class="rc-name">고 정 희</span><span class="rc-affil">대진대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">김 지 환</span><span class="rc-affil">한양대학교 ERICA 교수</span></div>
+              <div class="rc-item"><span class="rc-name">김 희 철</span><span class="rc-affil">가천대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">노 승 철</span><span class="rc-affil">한신대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">최 광 열</span><span class="rc-affil">인하대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">현 동 우</span><span class="rc-affil">단국대학교 교수</span></div>
+            </div>
+          </div>
+
+          <!-- 강원 -->
+          <div class="region-card gangwon">
+            <div class="rc-head">강원</div>
+            <div class="rc-body">
+              <div class="rc-item"><span class="rc-name">강 상 준</span><span class="rc-affil">국립 강릉원주대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">최 충 익</span><span class="rc-affil">강원대학교 교수</span></div>
+            </div>
+          </div>
+
+          <!-- 충청 -->
+          <div class="region-card chungcheong">
+            <div class="rc-head">충청</div>
+            <div class="rc-body">
+              <div class="rc-item"><span class="rc-name">강 혁 진</span><span class="rc-affil">국립 한국교통대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">이 삼 수</span><span class="rc-affil">LH 토지주택연구원 연구위원</span></div>
+            </div>
+          </div>
+
+          <!-- 대구·경북 -->
+          <div class="region-card daegu">
+            <div class="rc-head">대구 · 경북</div>
+            <div class="rc-body">
+              <div class="rc-item"><span class="rc-name">김 은 정</span><span class="rc-affil">계명대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">김 정 섭</span><span class="rc-affil">UNIST 교수</span></div>
+            </div>
+          </div>
+
+          <!-- 전라 -->
+          <div class="region-card jeolla">
+            <div class="rc-head">전라</div>
+            <div class="rc-body">
+              <div class="rc-item"><span class="rc-name">김 하 영</span><span class="rc-affil">전북대학교 교수</span></div>
+              <div class="rc-item"><span class="rc-name">성 은 영</span><span class="rc-affil">국립 목포대학교 교수</span></div>
+            </div>
+          </div>
+
+        </div><!-- /region-cols -->
+
+        <!-- 해외 -->
+        <div class="overseas-wrap">
+          <div class="connector-v"></div>
+          <div class="ob ob-overseas">
+            <div class="ob-title">해외</div>
+            <div class="overseas-items">
+              <div class="overseas-item"><span class="overseas-name">이 관 옥</span><span class="overseas-affil">National University of Singapore 교수</span></div>
+              <div class="overseas-item"><span class="overseas-name">전 범 석</span><span class="overseas-affil">Texas Southern University 교수</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /org-chart -->
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 (인쇄) / 2799-4414 (온라인)</p>
+        <p><span>이메일</span> admin@krepa.org &nbsp;&nbsp; <span>창립</span> 2000년 2월 26일 &nbsp;&nbsp; <span>학회장</span> 원재웅</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+        <a href="sitemap.html">사이트맵</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
+

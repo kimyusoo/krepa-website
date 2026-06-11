@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로그인 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── 2단 레이아웃 ── */
+.member-wrap { display:flex; gap:0; max-width:1100px; margin:32px auto; padding:0 20px; align-items:flex-start; }
+
+/* ── 왼쪽 사이드 메뉴 ── */
+.member-side { width:200px; flex-shrink:0; border-top:3px solid #333; }
+.member-side-title { font-size:16px; font-weight:bold; color:#222; padding:18px 0 14px; border-bottom:1px solid #ddd; }
+.member-side-menu { list-style:none; margin:0; padding:0; }
+.member-side-menu li a {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px 4px; font-size:14px; color:#444;
+  border-bottom:1px solid #eee; transition:color .15s;
+}
+.member-side-menu li a:hover { color:#1a3a6b; }
+.member-side-menu li a.active { font-weight:bold; color:#222; }
+.member-side-menu li a.active::after { content:''; display:inline-block; width:8px; height:8px; background:#e8a800; border-radius:50%; }
+.member-side-sub { list-style:none; padding:0; }
+.member-side-sub li a { padding:10px 12px; font-size:13px; color:#666; border-bottom:1px solid #f0f0f0; display:block; }
+.member-side-sub li a:hover { color:#1a3a6b; }
+
+/* ── 오른쪽 콘텐츠 ── */
+.member-content { flex:1; padding-left:32px; }
+
+/* 브레드크럼 */
+.member-breadcrumb { text-align:right; font-size:12px; color:#999; margin-bottom:20px; }
+.member-breadcrumb a { color:#999; }
+.member-breadcrumb span { margin:0 5px; }
+
+/* 회원 서비스 안내 배너 */
+.member-banner {
+  display:flex; align-items:center; gap:24px;
+  background:#f5f5f5; border:1px solid #e0e0e0; border-radius:4px;
+  padding:24px 28px; margin-bottom:0;
+}
+.member-banner .banner-icon { font-size:52px; line-height:1; flex-shrink:0; }
+.member-banner .banner-text h3 { font-size:18px; font-weight:bold; color:#222; margin-bottom:6px; }
+.member-banner .banner-text p { font-size:13px; color:#666; }
+
+/* 구분선 */
+.section-divider { border:none; border-top:1px solid #ccc; margin:28px 0; }
+
+/* 로그인 폼 */
+.login-section { max-width:860px; }
+.login-section h3 { font-size:20px; font-weight:bold; color:#1a3a6b; margin-bottom:20px; }
+.login-form-row { display:flex; gap:12px; align-items:stretch; }
+.login-fields { flex:1; display:flex; flex-direction:column; gap:0; }
+.login-fields input {
+  border:1px solid #ccc; border-bottom:none; padding:14px 16px;
+  font-size:14px; font-family:inherit; outline:none;
+  transition:border-color .15s;
+}
+.login-fields input:last-child { border-bottom:1px solid #ccc; }
+.login-fields input:focus { border-color:#1a3a6b; z-index:1; position:relative; }
+.login-fields input::placeholder { color:#bbb; }
+.login-btn {
+  width:120px; background:#222; color:#fff; border:none;
+  font-size:16px; font-weight:bold; cursor:pointer;
+  font-family:inherit; transition:background .15s; border-radius:0;
+  flex-shrink:0;
+}
+.login-btn:hover { background:#1a3a6b; }
+
+/* 아이디 저장 */
+.login-save { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:13px; color:#555; cursor:pointer; }
+.login-save input[type=checkbox] { width:15px; height:15px; cursor:pointer; }
+
+/* 하단 버튼 */
+.login-actions { display:flex; gap:0; margin-top:16px; border:1px solid #ccc; border-radius:0; overflow:hidden; }
+.login-actions a {
+  flex:1; text-align:center; padding:13px 0; font-size:13px; color:#444;
+  background:#f8f8f8; border-right:1px solid #ccc; transition:background .15s;
+}
+.login-actions a:last-child { border-right:none; }
+.login-actions a:hover { background:#e8f0fc; color:#1a3a6b; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="논문 제목, 저자, 키워드 검색">
+        <button aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="join.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="editorial.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="join.html" style="background:#2a5298">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="member-wrap">
+
+  <!-- ── 왼쪽 사이드 메뉴 ── -->
+  <aside class="member-side">
+    <div class="member-side-title">회원 정보</div>
+    <ul class="member-side-menu">
+      <li><a href="login.html" class="active">로그인</a></li>
+      <li><a href="join.html">회원가입</a></li>
+      <li>
+        <a href="#">약관 <span style="color:#999;font-size:12px">&#8964;</span></a>
+        <ul class="member-side-sub">
+          <li><a href="#">약관 이력</a></li>
+        </ul>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- ── 오른쪽 콘텐츠 ── -->
+  <div class="member-content">
+
+    <div class="member-breadcrumb">
+      <a href="index.html">&#127968; HOME</a>
+      <span>&rsaquo;</span> 회원 정보
+      <span>&rsaquo;</span> 로그인
+    </div>
+
+    <!-- 회원 서비스 안내 배너 -->
+    <div class="member-banner">
+      <div class="banner-icon">&#128274;</div>
+      <div class="banner-text">
+        <h3>회원 서비스 안내</h3>
+        <p>회원가입 후 더 많은 서비스를 제공받으세요</p>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- 로그인 폼 -->
+    <div class="login-section">
+      <h3>로그인</h3>
+
+      <div class="login-form-row">
+        <div class="login-fields">
+          <input type="text" id="userId" placeholder="아이디">
+          <input type="password" id="userPw" placeholder="비밀번호" onkeydown="if(event.key==='Enter') doLogin()">
+        </div>
+        <button class="login-btn" onclick="doLogin()">로그인</button>
+      </div>
+
+      <label class="login-save">
+        <input type="checkbox" id="saveId"> 아이디 저장
+      </label>
+
+      <div class="login-actions">
+        <a href="join.html">회원가입</a>
+        <a href="#">아이디 찾기</a>
+        <a href="#">비밀번호 찾기</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 / 2799-4414</p>
+        <p><span>이메일</span> admin@krepa.org</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function doLogin() {
+  const id = document.getElementById('userId').value.trim();
+  const pw = document.getElementById('userPw').value.trim();
+  if (!id || !pw) { alert('아이디와 비밀번호를 입력해주세요.'); return; }
+  alert('현재 데모 버전입니다.\n실제 로그인은 준비 중입니다.');
+}
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,396 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국부동산정책학회 - Korea Real Estate Policy Association</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 상단 바 -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="논문 제목, 저자, 키워드 검색">
+        <button onclick="doSearch()" aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 내비게이션 -->
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="editorial.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="member.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 히어로 섹션 -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge">한국연구재단 KCI 등재학술지</span>
+      <h1 class="hero-title">부동산 정책 연구의 <em>학문적 중심</em><br>한국부동산정책학회</h1>
+      <p class="hero-desc">부동산 정책의 이론과 실천을 연결하는 학술 플랫폼입니다.<br>연구자, 정책입안자, 실무전문가가 함께하는 열린 학회입니다.</p>
+      <div class="hero-btns">
+        <a href="submit_guide.html" class="btn-primary">논문투고 안내</a>
+        <a href="news.html" class="btn-secondary">학회 소개</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">41회</span>
+        <span class="stat-label">누적 학술대회</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">KCI</span>
+        <span class="stat-label">등재 학술지</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2000년</span>
+        <span class="stat-label">학회 창립</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 퀵메뉴 바 -->
+<div class="quick-menu-bar">
+  <div class="container">
+    <a href="join.html" class="qm-item">
+      <span class="qm-icon">&#128100;</span>회원가입
+    </a>
+    <a href="http://submissionkrepa.org/html/" target="_blank" class="qm-item">
+      <span class="qm-icon">&#128196;</span>논문투고
+    </a>
+    <a href="search.html" class="qm-item">
+      <span class="qm-icon">&#128214;</span>학술지 검색
+    </a>
+    <a href="seminar.html" class="qm-item">
+      <span class="qm-icon">&#128197;</span>학술대회
+    </a>
+    <a href="statistics.html" class="qm-item">
+      <span class="qm-icon">&#128202;</span>KCI 통계
+    </a>
+  </div>
+</div>
+
+<!-- 메인 콘텐츠 -->
+<main class="main-content">
+  <div class="container">
+
+    <!-- 공지·소식·학술지 3단 -->
+    <div class="content-grid-3">
+
+      <!-- 공지사항 -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">공지사항</h2>
+          <a href="notice.html" class="more-link">더보기 &rsaquo;</a>
+        </div>
+        <ul class="news-list" id="noticeList">
+          <li><span class="badge hot">공지</span><a href="https://krepa.org/subList/32000002297" target="_blank">◇ 한국연구재단 등재지 "부동산정책연구" 원고모집 ◇</a><span class="date">2023.04.19</span></li>
+        </ul>
+      </div>
+
+      <!-- 학회소식 -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">학회소식</h2>
+          <a href="news.html" class="more-link">더보기 &rsaquo;</a>
+        </div>
+        <ul class="news-list">
+          <li><span class="badge new">NEW</span><a href="#">제38회 춘계학술대회 결과 보고</a><span class="date">2024.07</span></li>
+          <li><span class="badge">소식</span><a href="#">신임 학회장 인사말 (원재웅 학회장)</a><span class="date">2024.06</span></li>
+          <li><span class="badge">소식</span><a href="#">부동산정책연구 25권 2호 발간</a><span class="date">2024.06</span></li>
+          <li><span class="badge">소식</span><a href="#">한국연구재단 KCI 등재 유지 확정</a><span class="date">2024.05</span></li>
+          <li><span class="badge">소식</span><a href="#">정기총회 개최 결과 안내</a><span class="date">2024.03</span></li>
+        </ul>
+      </div>
+
+      <!-- 부동산정책연구 -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">부동산정책연구</h2>
+          <a href="journal.html" class="more-link">더보기 &rsaquo;</a>
+        </div>
+        <div class="journal-box">
+          <div class="journal-cover">
+            <span class="jc-vol">제26집 제3호</span>
+            <span class="jc-name">부동산<br>정책연구</span>
+            <span class="jc-en">Real Estate Policy Research</span>
+          </div>
+          <div class="journal-info">
+            <p><strong>2025년 12월 발행</strong></p>
+            <p>한국연구재단 KCI 등재지</p>
+            <p>ISSN 1229-7704 (인쇄)</p>
+            <p>ISSN 2799-4414 (온라인)</p>
+            <p>연 3회 발행 (창간 2000년)</p>
+            <p style="margin-top:6px;padding-top:6px;border-top:1px solid #eee;font-size:11px;color:#888;text-align:left">
+              ▸ 한국의 신도시 조성과정에 나타난 개발특성 요인 분석<br>
+              ▸ 정권별 정책변화가 서울시 하위 주택시장 가격의 시공간적 전이를 유발하는가?<br>
+              ▸ 기업형 임대주택 리츠의 주식 종류별 수익률 결정요인<br>
+              <a href="journal.html" style="color:#1a3a6b">외 4편 더보기 &rsaquo;</a>
+            </p>
+          </div>
+          <div class="journal-btns">
+            <a href="journal.html" class="jbtn">목차 보기</a>
+            <a href="search.html" class="jbtn">원문 검색</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-grid-3 -->
+
+    <!-- 학술세미나 + 회원공간 2단 -->
+    <div class="content-grid-2">
+
+      <!-- 학술세미나 -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">학술세미나</h2>
+          <a href="seminar.html" class="more-link">더보기 &rsaquo;</a>
+        </div>
+        <ul class="seminar-list">
+          <li>
+            <div class="sem-date-box"><span class="sem-mon">DEC</span><span class="sem-day">18</span></div>
+            <div class="sem-info">
+              <p class="sem-title">제41회 한국부동산정책학회 하반기 학술대회</p>
+              <p class="sem-loc">&#128205; 2025.12.18</p>
+            </div>
+          </li>
+          <li>
+            <div class="sem-date-box"><span class="sem-mon">DEC</span><span class="sem-day">10</span></div>
+            <div class="sem-info">
+              <p class="sem-title">제39회 한국부동산정책학회 하반기 학술대회</p>
+              <p class="sem-loc">&#128205; 2024.12.10</p>
+            </div>
+          </li>
+          <li>
+            <div class="sem-date-box"><span class="sem-mon">JUN</span><span class="sem-day">21</span></div>
+            <div class="sem-info">
+              <p class="sem-title">제38회 한국부동산정책학회 상반기 학술대회</p>
+              <p class="sem-loc">&#128205; 2024.06.21</p>
+            </div>
+          </li>
+          <li>
+            <div class="sem-date-box"><span class="sem-mon">DEC</span><span class="sem-day">11</span></div>
+            <div class="sem-info">
+              <p class="sem-title">제37회 한국부동산정책학회 정책학술세미나</p>
+              <p class="sem-loc">&#128205; 2023.12.11</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 회원공간 -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">회원공간</h2>
+        </div>
+        <div class="member-grid">
+          <a href="join.html" class="member-item">
+            <span class="mi-icon">&#128100;</span>
+            <span class="mi-label">회원가입</span>
+          </a>
+          <a href="dues.html" class="member-item">
+            <span class="mi-icon">&#128179;</span>
+            <span class="mi-label">회비납부</span>
+          </a>
+          <a href="http://submissionkrepa.org/html/" target="_blank" class="member-item">
+            <span class="mi-icon">&#128196;</span>
+            <span class="mi-label">논문투고</span>
+          </a>
+          <a href="search.html" class="member-item">
+            <span class="mi-icon">&#128269;</span>
+            <span class="mi-label">원문검색</span>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /content-grid-2 -->
+
+    <!-- KCI 통계 섹션 -->
+    <div class="home-stats-section">
+      <div class="hss-header">
+        <div class="hss-title">KCI 학술지 통계 현황</div>
+        <div class="hss-meta">2026.06.11 기준 &nbsp;|&nbsp; 출처: 한국학술지인용색인(KCI)</div>
+        <a href="statistics.html" class="hss-more">상세 통계 보기 &rsaquo;</a>
+      </div>
+      <!-- 요약 수치 4개 -->
+      <div class="hss-kpi">
+        <div class="kpi-item">
+          <span class="kpi-num">2,938</span>
+          <span class="kpi-label">등재(후보) 학술지</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num">2,347,149</span>
+          <span class="kpi-label">누적 논문수</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num">0.80</span>
+          <span class="kpi-label">전체 평균 IF</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num">960,030</span>
+          <span class="kpi-label">원문공개 논문수</span>
+        </div>
+      </div>
+      <!-- 차트 2개 -->
+      <div class="hss-charts">
+        <div class="hss-chart-box">
+          <div class="hss-chart-title">연도별 논문수 추이 (2015~2025)</div>
+          <canvas id="homeYearChart" height="160"></canvas>
+        </div>
+        <div class="hss-chart-box">
+          <div class="hss-chart-title">분야별 IF 비교 (2024년)</div>
+          <canvas id="homeIfChart" height="160"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 관련 기관 -->
+    <div class="related-orgs">
+      <span class="ro-label">관련 기관</span>
+      <div class="ro-links">
+        <a href="#">한국연구재단</a>
+        <a href="#">국토교통부</a>
+        <a href="#">한국부동산원</a>
+        <a href="#">주택도시보증공사</a>
+        <a href="#">한국감정원</a>
+        <a href="#">대한국토도시계획학회</a>
+        <a href="#">한국주택학회</a>
+        <a href="#">한국부동산분석학회</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- 푸터 -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 (인쇄) / 2799-4414 (온라인)</p>
+        <p><span>이메일</span> admin@krepa.org &nbsp;&nbsp; <span>창립</span> 2000년 2월 26일 &nbsp;&nbsp; <span>학회장</span> 원재웅</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+        <a href="sitemap.html">사이트맵</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+Chart.defaults.font.family = "'Malgun Gothic','맑은 고딕',Arial,sans-serif";
+Chart.defaults.font.size = 11;
+var BLUE = '#2a5298', BL = '#3a6bc8', OR = '#d05a00', GR = 'rgba(0,0,0,0.07)';
+
+new Chart(document.getElementById('homeYearChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+    datasets: [
+      { label: '논문수', data: [110202,109630,109878,111154,112835,113572,115568,113176,113459,114363,121618], backgroundColor: BL, borderColor: BLUE, borderWidth: 0.5, yAxisID: 'y', order: 1 },
+      { label: '학술지수', data: [2421,2512,2562,2622,2710,2765,2842,2889,2932,2955,null], type: 'line', borderColor: OR, backgroundColor: 'transparent', pointRadius: 3, pointBackgroundColor: OR, borderWidth: 1.5, yAxisID: 'y2', order: 0 }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: false, min: 100000, grid: { color: GR }, ticks: { font: { size: 10 } } }, y2: { position: 'right', min: 2000, grid: { display: false }, ticks: { font: { size: 10 } } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } } }
+});
+
+new Chart(document.getElementById('homeIfChart'), {
+  type: 'bar',
+  data: {
+    labels: ['사회과학','예술체육','복합학','인문학','농수해양','자연과학','공학','의약학'],
+    datasets: [
+      { label: 'IF (2년)', data: [1.34,1.02,0.97,0.70,0.54,0.49,0.47,0.38], backgroundColor: BL, borderColor: BLUE, borderWidth: 0.5, order: 1 },
+      { label: 'IF(자기인용제외)', data: [1.14,0.81,0.80,0.60,0.32,0.30,0.24,0.26], type: 'line', borderColor: OR, backgroundColor: 'transparent', pointRadius: 3, pointBackgroundColor: OR, borderWidth: 1.5, order: 0 }
+    ]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true, grid: { color: GR }, ticks: { stepSize: 0.2, font: { size: 10 } } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } } }
+});
+</script>
+</body>
+</html>

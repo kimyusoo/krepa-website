@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>논문투고안내 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero { background:linear-gradient(135deg,#1a3a6b,#2a5298); color:#fff; padding:30px 0; }
+.page-hero h1 { font-size:24px; font-weight:bold; }
+.page-hero .breadcrumb { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; }
+.sub-content { background:#fff; border-radius:6px; padding:32px; margin:24px 0; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+.section-title { font-size:17px; font-weight:bold; color:#1a3a6b; border-bottom:2px solid #1a3a6b; padding-bottom:10px; margin-bottom:24px; }
+
+/* 다운로드 버튼 행 */
+.download-row { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:36px; }
+.dl-btn {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 20px; border:2px solid #4a7cbf; border-radius:4px;
+  background:#fff; flex:1; min-width:180px; text-align:left; transition:all .15s;
+  cursor:pointer; text-decoration:none;
+}
+.dl-btn:hover { background:#f0f5fc; border-color:#1a3a6b; }
+.dl-btn .dl-name { font-size:14px; font-weight:bold; color:#1a3a6b; line-height:1.5; }
+.dl-btn .dl-arrow {
+  width:26px; height:26px; border:2px solid #1a3a6b; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:#1a3a6b; font-size:13px; flex-shrink:0; margin-left:12px;
+}
+
+/* 작성지침 번호 항목 */
+.guide-list { list-style:none; padding:0; margin:0; }
+.guide-list > li {
+  display:flex; gap:16px; padding:16px 0;
+  border-bottom:1px solid #eee;
+}
+.guide-list > li:last-child { border-bottom:none; }
+.gl-num {
+  flex-shrink:0; width:36px; height:36px; background:#1a3a6b; color:#fff;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:bold; margin-top:2px;
+}
+.gl-body { flex:1; font-size:13px; line-height:1.9; color:#444; }
+.gl-body strong { color:#1a3a6b; }
+.gl-sub { margin-top:6px; padding-left:12px; border-left:2px solid #dde4f0; font-size:12px; color:#666; line-height:1.8; }
+.gl-example { background:#f7f9fc; border:1px solid #e0e8f5; border-radius:4px; padding:10px 14px; margin-top:8px; font-size:12px; color:#555; font-family:monospace; line-height:1.8; }
+
+/* 일정 표 */
+.schedule-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:16px; }
+.schedule-table th { background:#1a3a6b; color:#fff; padding:10px 14px; text-align:center; }
+.schedule-table td { padding:10px 14px; border-bottom:1px solid #eee; text-align:center; }
+.schedule-table tr:hover td { background:#f7faff; }
+
+.submit-btn-wrap { text-align:center; margin-top:28px; }
+.submit-btn { display:inline-block; padding:14px 44px; background:#1a3a6b; color:#fff; border-radius:4px; font-size:14px; font-weight:bold; transition:background .15s; }
+.submit-btn:hover { background:#2a5298; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="논문 제목, 저자, 키워드 검색">
+        <button aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html" style="background:#2a5298">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="organization.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="join.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>논문투고안내</h1>
+    <p class="breadcrumb">HOME &rsaquo; 부동산정책연구 &rsaquo; 논문투고안내</p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="sub-content">
+
+      <div class="section-title">서식 다운로드</div>
+      <div class="download-row">
+        <div class="dl-btn" onclick="alert('준비 중입니다.')">
+          <div class="dl-name">논문게재신청서</div>
+          <div class="dl-arrow">&#8250;</div>
+        </div>
+        <div class="dl-btn" onclick="alert('준비 중입니다.')">
+          <div class="dl-name">투고논문심사서</div>
+          <div class="dl-arrow">&#8250;</div>
+        </div>
+        <div class="dl-btn" onclick="alert('준비 중입니다.')">
+          <div class="dl-name">학회지샘플</div>
+          <div class="dl-arrow">&#8250;</div>
+        </div>
+        <div class="dl-btn" onclick="alert('준비 중입니다.')">
+          <div class="dl-name">저작권이양동의 및<br>연구윤리서약서</div>
+          <div class="dl-arrow">&#8250;</div>
+        </div>
+      </div>
+
+      <div class="section-title">한국부동산정책학회 논문작성지침 <span style="font-size:13px;font-weight:normal;color:#888;">(2023.01.01 수정)</span></div>
+      <ul class="guide-list">
+        <li>
+          <div class="gl-num">01</div>
+          <div class="gl-body">논문작성과 관련된 구체적인 지침은 한국부동산정책학회 홈페이지의 '학회지 샘플'을 참고한다(<a href="http://www.krepa.org/subList/32000002306" target="_blank" style="color:#1a3a6b">http://www.krepa.org/subList/32000002306</a>).</div>
+        </li>
+        <li>
+          <div class="gl-num">02</div>
+          <div class="gl-body">
+            편집용지는 <strong>A4 용지 규격(210×297)</strong>으로 하며, 논문의 분량은 <strong>25매 내외</strong>로 한다.<br>
+            (논문게재료의 경우 15만원이며, 25매 초과 시 페이지 당 1만원)
+          </div>
+        </li>
+        <li>
+          <div class="gl-num">03</div>
+          <div class="gl-body">
+            편집규격은 아래의 내용으로 정한다.
+            <div class="gl-sub">
+              ① 여백 : 위(10.0mm), 아래(10.0mm), 왼쪽(25.0mm), 오른쪽(25.0mm), 머리말(15.0mm), 꼬리말(10.0mm)<br>
+              ② 글꼴 및 글자크기 : 휴먼명조, 10pt, 줄 간격 155%
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="gl-num">04</div>
+          <div class="gl-body">
+            논문의 구성은 <strong>제목ㆍ저자명ㆍ목차ㆍ영문초록ㆍ영문키워드ㆍ본문ㆍ참고문헌</strong>의 순으로 하되 구체적인 내용은 다음의 내용을 따른다.
+            <div class="gl-sub">
+              ① 제목은 한글과 영문으로 각각 작성하고 한글제목은 휴먼명조 15pt, 영문제목은 휴먼명조 12pt로 작성한다.<br>
+              ② 저자에는 저자명과 소속기관, 지위를 포함하되, 한글과 영문으로 각각 작성한다.<br>
+              ③ 목차에는 해당 논문의 장 번호와 장 제목을 표기한다.<br>
+              ④ 영문초록(Abstract)은 700자 내외로 작성하되, 논문 전체의 내용을 개략적으로 설명하며, 참고문헌 끝에는 국문초록(Abstract)은 700자 내외로 작성한다.<br>
+              ⑤ 영문키워드는 해당논문의 주제어 또는 핵심이 되는 단어를 표기하되, 5단어 이내로 한다.<br>
+              ⑥ 본문은 통상적인 논문의 전개방식대로 작성하며, 각주는 본문 해당면의 하단에 위치하도록 한다.<br>
+              ⑦ 인용, 참고한 자료의 출처를 밝히는 참고주(Reference Notes)는 본문 중에 괄호를 사용하여 처리하고, 본문의 내용에 설명을 부연하기 위한 내용주(Content Notes)는 해당부분의 오른쪽 위에 일련번호와 괄호로 표시하고 페이지 하단에 각주로 처리한다.
+            </div>
+            <div class="gl-example">
+              참고주 : … 이르지 못하였다(원재웅, 2020).<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; … 직선으로 나타낸다(원재웅·전재범, 2021).<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; … 기반한 Fama &amp; Macbeth(1973), …<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; … 관측되어 왔다(Chaudhry et al., 2004; Ooi et al., 2009),<br>
+              내용주 : …하였다.<sup>1)</sup>
+            </div>
+            <div class="gl-sub" style="margin-top:8px">
+              ⑧ 참고문헌은 저자·서명(논문명)·출판사(게재지)·출판년도의 순서로 논문의 말미에 작성하되 국내서, 동양서, 서양서 순으로 배열한다. 국내서와 동양서는 저자명의 자모순으로 배열하고, 서양서는 저자명의 알파벳순으로 배열한다.
+            </div>
+            <div class="gl-example" style="margin-top:8px;">
+              <strong>* Reference</strong><br><br>
+              1. 강혜진·오동훈(2009). 부동산간접투자 오피스빌딩의 특징 및 수익률과의 상관관계 분석. 주택연구, 17(1), 95-118.<br>
+              2. 김병곤·곽철효·정정현(2015), 현대재무관리(제2판). 법문사.<br>
+              3. 김성신(2016). 펀드 비체계적인 위험과 운용성과 간의 관계. Journal of The Korean Data Analysis Society, 18(5), 2561-2574.<br>
+              4. 김재석·이현석(2011). 우량오피스의 자본환원율과 비우량오피스의 리스크프리미엄 추정에 관한 연구. 주택연구, 19(4), 205-224.<br>
+              5. 김혜원(2010). 가격변동성에 따른 옵션가치와 부동산개발 시점. 박사학위논문, 서울대학교 대학원.<br>
+              6. 손재영(2010). 한국의 부동산 금융, 서울: 건국대학교출판부.<br>
+              7. 통계청(2019), 상업용 부동산 임대동향조사 정기통계품질진단보고서.<br>
+              8. 한국부동산원(2021). http://www.reb.or.kr<br>
+              9. 한국은행(2002). http://www.bok.or.kr<br>
+              10. Fama, E., &amp; Macbeth, J.(1973). Risk, Return, and Equilibrium: Empirical Tests, Journal of Political Economy, 81(3), 607-636.<br>
+              11. Hayre, L.(2002). Salomon Smith Barney Guide to Mortgage-backed and Asset-backed Securities(Vol. 105). John Wiley &amp; Sons.<br>
+              12. Mullins, D. W.(1982). …
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="gl-num">05</div>
+          <div class="gl-body">
+            논문의 번호전개는 다음과 같이 한다.
+            <div class="gl-sub">
+              - 장번호 : Ⅰ.<br>
+              - 절번호 : 1.<br>
+              - 항번호 : 1)<br>
+              - 목번호 : (1)
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="gl-num">06</div>
+          <div class="gl-body">논문작성 언어는 <strong>한국어ㆍ영어ㆍ일본어</strong>에 한하고, 필요한 경우 한자어를 사용할 수 있다. (한자는 10% 내외)</div>
+        </li>
+        <li>
+          <div class="gl-num">07</div>
+          <div class="gl-body">&lt;표&gt;와 &lt;그림&gt;은 나오는 차례대로 &lt;표-1&gt;, &lt;그림-1&gt;과 같이 &lt; &gt;속에 일련번호 체제로 표시하며, 해당 도표는 상단 가운데, 그림은 하단에 가운데 정렬로 표기를 원칙으로 한다.</div>
+        </li>
+        <li>
+          <div class="gl-num">08</div>
+          <div class="gl-body">저자에 의한 <strong>자진 투고철회</strong>의 경우, 학회 규정상 게재불가로 판정된다.</div>
+        </li>
+        <li>
+          <div class="gl-num">09</div>
+          <div class="gl-body">모든 논문은 <strong>한글 프로그램(hwp, 한글2005 버전 이상)</strong>으로 작성함을 원칙으로 하되, 국외에서 투고되는 논문은 예외로 할 수 있다.</div>
+        </li>
+        <li>
+          <div class="gl-num">10</div>
+          <div class="gl-body">
+            학회지는 <strong>4월 30일, 8월 31일, 12월 31일</strong>에 발간될 예정이며, 논문투고 마감일은 <strong>매 달 10일</strong>이므로 확인 후 투고한다.
+            <table class="schedule-table" style="margin-top:12px">
+              <thead><tr><th>호수</th><th>발간일</th><th>투고 마감</th></tr></thead>
+              <tbody>
+                <tr><td>4월호</td><td>4월 30일</td><td>3월 10일</td></tr>
+                <tr><td>8월호</td><td>8월 31일</td><td>7월 10일</td></tr>
+                <tr><td>12월호</td><td>12월 31일</td><td>11월 10일</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+      </ul>
+
+      <div class="submit-btn-wrap">
+        <a href="http://submissionkrepa.org/html/" target="_blank" class="submit-btn">온라인 논문투고 시스템 바로가기 &rsaquo;</a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 / 2799-4414</p>
+        <p><span>이메일</span> admin@krepa.org</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links"><a href="#">개인정보처리방침</a><a href="#">이용약관</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+
+
+

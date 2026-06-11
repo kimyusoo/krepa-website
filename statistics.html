@@ -1,0 +1,576 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCI 통계 현황 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ── 페이지 레이아웃 ── */
+.page-title-bar { background:linear-gradient(135deg,#1a3a6b,#2a5298); color:#fff; padding:30px 0; }
+.page-title-bar h1 { font-size:24px; font-weight:bold; }
+.page-title-bar .breadcrumb { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; }
+.page-title-bar .breadcrumb a { color:rgba(255,255,255,.7); }
+
+.page-with-sidebar { display:flex; align-items:flex-start; gap:0; max-width:1100px; margin:28px auto; padding:0 20px; }
+
+/* ── 왼쪽 사이드바 ── */
+.side-nav { width:180px; flex-shrink:0; position:sticky; top:80px; }
+.side-nav-title { background:#1a3a6b; color:#fff; font-size:13px; font-weight:bold; padding:11px 16px; border-radius:4px 4px 0 0; }
+.side-nav ul { list-style:none; margin:0; padding:0; border:1px solid #dde4f0; border-top:none; border-radius:0 0 4px 4px; background:#fff; }
+.side-nav ul li a {
+  display:block; padding:11px 16px; font-size:13px; color:#444;
+  border-bottom:1px solid #eef1f7; transition:all .15s;
+  border-left:3px solid transparent;
+}
+.side-nav ul li:last-child a { border-bottom:none; }
+.side-nav ul li a:hover { background:#f0f5fc; color:#1a3a6b; }
+.side-nav ul li a.active {
+  background:#f0f5fc; color:#1a3a6b; font-weight:bold;
+  border-left-color:#1a3a6b;
+}
+
+/* ── 오른쪽 콘텐츠 ── */
+.side-content { flex:1; min-width:0; padding-left:24px; }
+.content-section { margin-bottom:52px; scroll-margin-top:90px; }
+.content-section:last-child { margin-bottom:80px; }
+.cs-heading {
+  font-size:18px; font-weight:bold; color:#1a3a6b;
+  border-left:4px solid #1a3a6b; padding-left:12px;
+  margin-bottom:20px; padding-bottom:10px;
+  border-bottom:1px solid #e0e8f5;
+}
+
+/* 기존 stat 스타일 재사용 */
+.stat-summary-row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+.summary-box { flex:1; min-width:130px; background:#f7f9fc; border:1px solid #dde4f0; border-radius:6px; padding:14px; text-align:center; }
+.summary-box .s-num { display:block; font-size:22px; font-weight:bold; color:#1a3a6b; margin-bottom:4px; }
+.summary-box .s-label { display:block; font-size:11px; color:#777; }
+.section-heading { font-size:14px; font-weight:bold; color:#1a3a6b; background:#f7f9fc; border-left:3px solid #1a3a6b; padding:7px 12px; margin:16px 0 10px; }
+.section-heading .dt { font-size:11px; font-weight:normal; color:#888; margin-left:8px; }
+.kci-table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px; }
+.kci-table th { background:#1a3a6b; color:#fff; padding:8px 12px; text-align:left; font-weight:bold; font-size:12px; }
+.kci-table th.sub { background:#2a5298; }
+.kci-table td { padding:7px 12px; border-bottom:1px solid #eee; }
+.kci-table tr:hover td { background:#f7faff; }
+.kci-table td.label { font-weight:500; color:#333; }
+.kci-table td.hl { font-weight:bold; color:#1a3a6b; }
+.kci-table tr.total td { background:#e8f0fc; font-weight:bold; }
+.chart-box { background:#f7f9fc; border:1px solid #dde4f0; border-radius:6px; padding:16px; margin:10px 0; }
+.chart-box-title { font-size:12px; color:#666; margin-bottom:10px; }
+.two-col { display:flex; gap:16px; }
+.two-col > div { flex:1; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="논문 제목, 저자, 키워드 검색">
+        <button onclick="doSearch()" aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="editorial.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html" style="background:#2a5298">KCI 통계</a></li>
+      <li><a href="join.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-title-bar">
+  <div class="container">
+    <h1>KCI 통계 현황</h1>
+    <p class="breadcrumb"><a href="index.html">홈</a> &rsaquo; KCI 통계</p>
+  </div>
+</div>
+
+<div class="page-with-sidebar">
+
+  <!-- ── 왼쪽 사이드바 ── -->
+  <aside class="side-nav">
+    <div class="side-nav-title">KCI 통계</div>
+    <ul id="sideMenu">
+      <li><a href="#sec-citation" class="active">학술지 인용 통계</a></li>
+      <li><a href="#sec-institution">기관·학술지 통계</a></li>
+      <li><a href="#sec-data">Data 구축 통계</a></li>
+      <li><a href="#sec-open">원문공개 통계</a></li>
+      <li><a href="#sec-realestate">부동산 관련 학술지</a></li>
+    </ul>
+  </aside>
+
+  <!-- ── 오른쪽 콘텐츠 ── -->
+  <div class="side-content">
+
+    <!-- ① 학술지 인용 통계 -->
+    <section id="sec-citation" class="content-section">
+      <h2 class="cs-heading">학술지 인용 통계</h2>
+      <div class="section-heading">2024년 대분류별 인용지수 (2년 기준) <span class="dt">2024년 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr>
+            <th>주제분류</th><th>학술지 종수</th><th>총논문수(A)</th>
+            <th>KCI 총피인용(B)</th><th>자기피인용(C)</th>
+            <th>IF = B/A</th><th>즉시성지수</th>
+            <th>IF(자기인용제외)</th><th>자기인용비율(%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">사회과학</td><td>1,047</td><td>54,152</td><td>72,639</td><td>10,773</td><td class="hl">1.34</td><td>0.41</td><td>1.14</td><td>14.83</td></tr>
+          <tr><td class="label">예술체육학</td><td>169</td><td>14,050</td><td>14,283</td><td>2,910</td><td class="hl">1.02</td><td>0.35</td><td>0.81</td><td>20.37</td></tr>
+          <tr><td class="label">복합학</td><td>161</td><td>14,272</td><td>13,808</td><td>2,411</td><td class="hl">0.97</td><td>0.33</td><td>0.80</td><td>17.46</td></tr>
+          <tr><td class="label">인문학</td><td>658</td><td>34,140</td><td>23,851</td><td>3,432</td><td class="hl">0.70</td><td>0.22</td><td>0.60</td><td>14.39</td></tr>
+          <tr><td class="label">농수해양학</td><td>88</td><td>8,782</td><td>4,742</td><td>1,917</td><td class="hl">0.54</td><td>0.17</td><td>0.32</td><td>40.43</td></tr>
+          <tr><td class="label">자연과학</td><td>132</td><td>13,688</td><td>6,704</td><td>2,625</td><td class="hl">0.49</td><td>0.15</td><td>0.30</td><td>39.16</td></tr>
+          <tr><td class="label">공학</td><td>261</td><td>41,237</td><td>19,209</td><td>9,108</td><td class="hl">0.47</td><td>0.15</td><td>0.24</td><td>47.42</td></tr>
+          <tr><td class="label">의약학</td><td>372</td><td>28,588</td><td>10,969</td><td>3,671</td><td class="hl">0.38</td><td>0.12</td><td>0.26</td><td>33.47</td></tr>
+          <tr class="total"><td class="label">합계</td><td>2,888</td><td>208,909</td><td>166,205</td><td>36,847</td><td class="hl">0.80</td><td>0.26</td><td>0.62</td><td>22.17</td></tr>
+        </tbody>
+      </table>
+      <div class="chart-box">
+        <div class="chart-box-title">주제분류별 IF (Impact Factor) 비교 — 막대: IF / 선: IF(자기인용제외)</div>
+        <canvas id="ifChart" height="120"></canvas>
+      </div>
+    </section>
+
+    <!-- ② 기관·학술지 통계 -->
+    <section id="sec-institution" class="content-section">
+      <h2 class="cs-heading">기관·학술지 통계</h2>
+      <div class="stat-summary-row">
+        <div class="summary-box"><span class="s-num">2,938</span><span class="s-label">등재(후보) 학술지 총계</span></div>
+        <div class="summary-box"><span class="s-num">2,694</span><span class="s-label">등재 학술지</span></div>
+        <div class="summary-box"><span class="s-num">177</span><span class="s-label">등재후보 학술지</span></div>
+        <div class="summary-box"><span class="s-num">67</span><span class="s-label">우수등재 학술지</span></div>
+      </div>
+      <div class="section-heading">재단 등재(후보) 학술지 현황 <span class="dt">2026.06.11 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr>
+            <th rowspan="2">구분</th>
+            <th colspan="5">인문사회분야</th>
+            <th colspan="5">과학기술분야</th>
+            <th rowspan="2">기타</th><th rowspan="2">계</th>
+          </tr>
+          <tr>
+            <th class="sub">인문학</th><th class="sub">사회과학</th><th class="sub">예술체육</th><th class="sub">복합학</th><th class="sub">소계</th>
+            <th class="sub">자연과학</th><th class="sub">공학</th><th class="sub">의약학</th><th class="sub">농수해양</th><th class="sub">소계</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">우수등재</td><td>12</td><td>22</td><td>3</td><td>2</td><td class="hl">39</td><td>5</td><td>14</td><td>4</td><td>5</td><td class="hl">28</td><td>0</td><td class="hl">67</td></tr>
+          <tr><td class="label">등재</td><td>633</td><td>970</td><td>159</td><td>147</td><td class="hl">1,909</td><td>123</td><td>241</td><td>341</td><td>80</td><td class="hl">785</td><td>0</td><td class="hl">2,694</td></tr>
+          <tr><td class="label">등재후보</td><td>25</td><td>70</td><td>13</td><td>23</td><td class="hl">131</td><td>2</td><td>10</td><td>29</td><td>5</td><td class="hl">46</td><td>0</td><td class="hl">177</td></tr>
+          <tr class="total"><td class="label">계</td><td>670</td><td>1,062</td><td>175</td><td>172</td><td class="hl">2,079</td><td>130</td><td>265</td><td>374</td><td>90</td><td class="hl">859</td><td>0</td><td class="hl">2,938</td></tr>
+        </tbody>
+      </table>
+      <div class="two-col">
+        <div>
+          <div class="section-heading">학술단체 현황</div>
+          <table class="kci-table">
+            <thead><tr><th>구분</th><th>총계</th><th>등재(후보) 발행</th></tr></thead>
+            <tbody>
+              <tr><td class="label">학회 목록</td><td>4,408</td><td>2,125</td></tr>
+              <tr><td class="label">대학부설연구소</td><td>6,493</td><td>498</td></tr>
+              <tr><td class="label">기타(일반)기관</td><td>192</td><td>112</td></tr>
+              <tr class="total"><td class="label">합계</td><td>11,093</td><td>2,735</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="section-heading">학술지 종수</div>
+          <table class="kci-table">
+            <thead><tr><th>구분</th><th>총계</th><th>등재(후보)</th></tr></thead>
+            <tbody>
+              <tr><td class="label">학회 발행 학술지</td><td>3,449</td><td>2,282</td></tr>
+              <tr><td class="label">대학부설연구소 발행</td><td>2,664</td><td>532</td></tr>
+              <tr><td class="label">기타(일반)기관 발행</td><td>222</td><td>123</td></tr>
+              <tr class="total"><td class="label">합계</td><td>6,335</td><td>2,937</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-box-title">등재 구분별 학술지 현황</div>
+        <canvas id="regChart" height="120"></canvas>
+      </div>
+    </section>
+
+    <!-- ③ Data 구축 통계 -->
+    <section id="sec-data" class="content-section">
+      <h2 class="cs-heading">Data 구축 통계</h2>
+      <div class="section-heading">연도별 데이터 현황 <span class="dt">2026.06.11 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr><th>구분</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>합계</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">학술지</td><td>2,421</td><td>2,512</td><td>2,562</td><td>2,622</td><td>2,710</td><td>2,765</td><td>2,842</td><td>2,889</td><td>2,932</td><td>2,955</td><td>-</td><td>-</td></tr>
+          <tr><td class="label">논문</td><td>110,202</td><td>109,630</td><td>109,878</td><td>111,154</td><td>112,835</td><td>113,572</td><td>115,568</td><td>113,176</td><td>113,459</td><td>114,363</td><td>121,618</td><td class="hl">2,347,149</td></tr>
+          <tr><td class="label">저자</td><td>290,423</td><td>290,987</td><td>289,880</td><td>292,466</td><td>295,241</td><td>300,017</td><td>309,188</td><td>304,365</td><td>310,085</td><td>314,259</td><td>330,324</td><td class="hl">6,248,801</td></tr>
+          <tr><td class="label">참고문헌</td><td>3,108,897</td><td>3,166,108</td><td>3,214,146</td><td>3,331,080</td><td>3,428,472</td><td>3,581,225</td><td>3,771,175</td><td>3,755,256</td><td>3,810,184</td><td>3,937,823</td><td>-</td><td class="hl">62,083,233</td></tr>
+        </tbody>
+      </table>
+      <div class="chart-box">
+        <div class="chart-box-title">연도별 논문 수 추이 (2015~2025) — 막대: 논문수 / 선: 학술지수</div>
+        <canvas id="yearlyChart" height="130"></canvas>
+      </div>
+      <div class="section-heading" style="margin-top:8px">분야별 데이터 현황 <span class="dt">누적 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr><th>주제분야</th><th>학술지수</th><th>권호수</th><th>논문수</th><th>저자수</th><th>참고문헌수</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">인문학</td><td>669</td><td>38,283</td><td>398,814</td><td>446,855</td><td>9,859,586</td></tr>
+          <tr><td class="label">사회과학</td><td>1,077</td><td>65,327</td><td>602,889</td><td>1,041,480</td><td>21,063,147</td></tr>
+          <tr><td class="label">자연과학</td><td>134</td><td>14,913</td><td>192,402</td><td>683,863</td><td>4,697,459</td></tr>
+          <tr><td class="label">공학</td><td>271</td><td>36,336</td><td>476,735</td><td>1,557,086</td><td>8,617,231</td></tr>
+          <tr><td class="label">의약학</td><td>379</td><td>28,555</td><td>333,655</td><td>1,607,480</td><td>7,824,595</td></tr>
+          <tr><td class="label">농수해양</td><td>91</td><td>8,991</td><td>114,596</td><td>521,433</td><td>2,956,593</td></tr>
+          <tr><td class="label">예술체육</td><td>175</td><td>9,749</td><td>147,867</td><td>270,143</td><td>3,805,041</td></tr>
+          <tr><td class="label">복합학</td><td>171</td><td>8,864</td><td>123,378</td><td>236,042</td><td>3,260,442</td></tr>
+          <tr class="total"><td class="label">합계</td><td>2,967</td><td>211,018</td><td>2,390,336</td><td>6,364,382</td><td>62,084,094</td></tr>
+        </tbody>
+      </table>
+      <div class="chart-box">
+        <div class="chart-box-title">분야별 논문수 비교</div>
+        <canvas id="fieldChart" height="120"></canvas>
+      </div>
+    </section>
+
+    <!-- ④ 원문공개 통계 -->
+    <section id="sec-open" class="content-section">
+      <h2 class="cs-heading">원문공개 통계</h2>
+      <div class="stat-summary-row">
+        <div class="summary-box"><span class="s-num">1,326</span><span class="s-label">원문공개 학술지 (총)</span></div>
+        <div class="summary-box"><span class="s-num">960,030</span><span class="s-label">원문공개 논문 (총)</span></div>
+        <div class="summary-box"><span class="s-num">79%</span><span class="s-label">인문사회분야 학술지 비율</span></div>
+        <div class="summary-box"><span class="s-num">68%</span><span class="s-label">인문사회분야 논문 비율</span></div>
+      </div>
+      <div class="section-heading">분야별/등재구분별 원문공개 학술지 <span class="dt">2026.06.06 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr>
+            <th rowspan="2">구분</th>
+            <th colspan="5">인문사회분야</th>
+            <th colspan="5">과학기술분야</th>
+            <th rowspan="2">기타</th><th rowspan="2">계</th>
+          </tr>
+          <tr>
+            <th class="sub">인문학</th><th class="sub">사회과학</th><th class="sub">예술체육</th><th class="sub">복합학</th><th class="sub">소계</th>
+            <th class="sub">자연과학</th><th class="sub">공학</th><th class="sub">의약학</th><th class="sub">농수해양</th><th class="sub">소계</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">우수등재</td><td>3</td><td>5</td><td>0</td><td>2</td><td class="hl">10</td><td>0</td><td>3</td><td>1</td><td>3</td><td class="hl">7</td><td>0</td><td class="hl">17</td></tr>
+          <tr><td class="label">등재</td><td>348</td><td>497</td><td>77</td><td>72</td><td class="hl">994</td><td>42</td><td>60</td><td>140</td><td>20</td><td class="hl">262</td><td>0</td><td class="hl">1,256</td></tr>
+          <tr><td class="label">등재후보</td><td>6</td><td>23</td><td>5</td><td>10</td><td class="hl">44</td><td>0</td><td>1</td><td>8</td><td>0</td><td class="hl">9</td><td>0</td><td class="hl">53</td></tr>
+          <tr class="total"><td class="label">계</td><td>357</td><td>525</td><td>82</td><td>84</td><td class="hl">1,048</td><td>42</td><td>64</td><td>149</td><td>23</td><td class="hl">278</td><td>0</td><td class="hl">1,326</td></tr>
+        </tbody>
+      </table>
+      <div class="section-heading">분야별/등재구분별 원문공개 논문 <span class="dt">2026.06.06 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr>
+            <th rowspan="2">구분</th>
+            <th colspan="5">인문사회분야</th>
+            <th colspan="5">과학기술분야</th>
+            <th rowspan="2">기타</th><th rowspan="2">계</th>
+          </tr>
+          <tr>
+            <th class="sub">인문학</th><th class="sub">사회과학</th><th class="sub">예술체육</th><th class="sub">복합학</th><th class="sub">소계</th>
+            <th class="sub">자연과학</th><th class="sub">공학</th><th class="sub">의약학</th><th class="sub">농수해양</th><th class="sub">소계</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">우수등재</td><td>1,685</td><td>2,951</td><td>215</td><td>701</td><td class="hl">5,552</td><td>0</td><td>1,429</td><td>606</td><td>1,636</td><td class="hl">3,671</td><td>0</td><td class="hl">9,223</td></tr>
+          <tr><td class="label">등재</td><td>197,517</td><td>244,017</td><td>46,202</td><td>50,995</td><td class="hl">538,731</td><td>48,746</td><td>71,832</td><td>108,516</td><td>23,921</td><td class="hl">253,015</td><td>0</td><td class="hl">791,746</td></tr>
+          <tr><td class="label">등재후보</td><td>27,263</td><td>41,488</td><td>8,427</td><td>6,586</td><td class="hl">83,764</td><td>4,411</td><td>8,659</td><td>20,820</td><td>4,926</td><td class="hl">38,816</td><td>6</td><td class="hl">122,586</td></tr>
+          <tr><td class="label">기타</td><td>10,961</td><td>10,597</td><td>1,351</td><td>1,492</td><td class="hl">24,401</td><td>1,333</td><td>2,351</td><td>7,871</td><td>517</td><td class="hl">12,072</td><td>2</td><td class="hl">36,475</td></tr>
+          <tr class="total"><td class="label">계</td><td>237,426</td><td>299,053</td><td>56,195</td><td>59,774</td><td class="hl">652,448</td><td>54,490</td><td>84,271</td><td>137,813</td><td>31,000</td><td class="hl">307,574</td><td>8</td><td class="hl">960,030</td></tr>
+        </tbody>
+      </table>
+      <div class="chart-box">
+        <div class="chart-box-title">등재 구분별 원문공개 논문수 비교</div>
+        <canvas id="openChart" height="110"></canvas>
+      </div>
+    </section>
+
+    <!-- ⑤ 부동산 관련 학술지 -->
+    <section id="sec-realestate" class="content-section">
+      <h2 class="cs-heading">부동산 관련 학술지</h2>
+      <div class="stat-summary-row">
+        <div class="summary-box"><span class="s-num">10</span><span class="s-label">부동산 분야 KCI 등재 학술지</span></div>
+        <div class="summary-box"><span class="s-num">1</span><span class="s-label">등재후보 학술지</span></div>
+        <div class="summary-box"><span class="s-num">연 3회</span><span class="s-label">부동산정책연구 발행</span></div>
+        <div class="summary-box"><span class="s-num">2000년</span><span class="s-label">부동산정책연구 창간</span></div>
+      </div>
+
+      <div class="section-heading">KCI 등재 부동산 관련 학술지 목록 <span class="dt">2026.06.11 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr>
+            <th>학술지명</th><th>영문명</th><th>발행기관</th>
+            <th>P-ISSN</th><th>E-ISSN</th>
+            <th>등재구분</th><th>창간</th><th>발행간기</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#e8f0fc">
+            <td class="label">부동산정책연구 ★</td>
+            <td>Journal of Real Estate Policy Research</td>
+            <td>한국부동산정책학회</td>
+            <td>1229-7704</td><td>2799-4414</td>
+            <td class="hl">등재</td><td>2000</td><td>연 3회</td>
+          </tr>
+          <tr><td class="label">대한부동산학회지</td><td>-</td><td>대한부동산학회</td><td>1225-1054</td><td>2713-6981</td><td class="hl">등재</td><td>1982</td><td>연 4회</td></tr>
+          <tr><td class="label">도시부동산연구</td><td>Journal of Urban Studies and Real Estate</td><td>한국도시부동산학회</td><td>2800-0161</td><td>2950-8576</td><td class="hl">등재</td><td>2010</td><td>연 4회</td></tr>
+          <tr><td class="label">부동산경영</td><td>Journal of the Korea Real Estate Management Review</td><td>한국부동산경영학회</td><td>2288-7393</td><td>-</td><td class="hl">등재</td><td>2010</td><td>연 2회</td></tr>
+          <tr><td class="label">부동산법학</td><td>Real Estate Law Review</td><td>한국부동산법학회</td><td>1598-9577</td><td>-</td><td class="hl">등재</td><td>1985</td><td>연 4회</td></tr>
+          <tr><td class="label">부동산산업연구</td><td>-</td><td>한국부동산산업학회</td><td>2636-1159</td><td>-</td><td class="hl">등재</td><td>2015</td><td>연 4회</td></tr>
+          <tr><td class="label">부동산연구</td><td>Korea Real Estate Review</td><td>한국부동산연구원</td><td>2092-5395</td><td>2733-8339</td><td class="hl">등재</td><td>1991</td><td>연 4회</td></tr>
+          <tr><td class="label">부동산융복합연구</td><td>Journal of Real Estate Convergence</td><td>한국부동산융복합학회</td><td>2765-6527</td><td>-</td><td class="hl">등재</td><td>2021</td><td>연 4회</td></tr>
+          <tr><td class="label">부동산학연구</td><td>Journal of the Korea Real Estate Analysts Association</td><td>한국부동산분석학회</td><td>1229-4403</td><td>-</td><td class="hl">등재</td><td>1995</td><td>연 4회</td></tr>
+          <tr><td class="label">부동산·도시연구</td><td>-</td><td>부동산도시연구원(건국대)</td><td>-</td><td>-</td><td class="hl">등재</td><td>-</td><td>연 2회</td></tr>
+          <tr><td class="label">부동산분석</td><td>-</td><td>한국부동산원</td><td>-</td><td>-</td><td class="hl">등재</td><td>-</td><td>-</td></tr>
+          <tr><td class="label">부동산학보</td><td>KOREA REAL ESTATE ACADEMY REVIEW</td><td>한국부동산학회</td><td>1598-4567</td><td>-</td><td style="color:#c0392b;font-weight:bold">등재후보</td><td>1977</td><td>연 2회</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-heading" style="margin-top:8px">부동산 관련 학술단체 현황 <span class="dt">2026.06.11 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr><th>기관명</th><th>영문명</th><th>구분</th><th>설립일</th><th>주소</th><th>대표자</th><th>홈페이지</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#e8f0fc">
+            <td class="label">한국부동산정책학회 ★</td>
+            <td>Korea Real Estate Policy Association</td>
+            <td>학회</td><td>2000.02.26</td>
+            <td>서울 동대문구 경희대로 26, 경희대 약학대학 318호</td>
+            <td>원재웅</td><td>www.krepa.org</td>
+          </tr>
+          <tr><td class="label">대한부동산학회</td><td>Korea Real Estate Society</td><td>학회</td><td>1981.01.11</td><td>서울 강서구 등촌동</td><td>서진형</td><td>www.kres.or.kr</td></tr>
+          <tr><td class="label">한국부동산분석학회</td><td>Korea Real Estate Analysts Association</td><td>학회</td><td>1994.10.15</td><td>서울 광진구 건국대학교</td><td>임재만</td><td>www.kreaa.or.kr</td></tr>
+          <tr><td class="label">한국부동산법학회</td><td>Korea Association of Real Estate Law</td><td>학회</td><td>1985.06.22</td><td>서울 서초구 강남대로</td><td>오승규</td><td>rell.or.kr</td></tr>
+          <tr><td class="label">한국부동산경영학회</td><td>Korea Real Estate Management Academy</td><td>학회</td><td>2010.04.30</td><td>서울 금천구 가산동</td><td>김학환</td><td>www.krema.or.kr</td></tr>
+          <tr><td class="label">한국부동산연구원</td><td>Korea Real Estate Research Institute</td><td>학회</td><td>2001.06.04</td><td>서울 서초구 방배로</td><td>안충환</td><td>www.kreri.re.kr</td></tr>
+          <tr><td class="label">한국도시부동산학회</td><td>Korea Urban &amp; Real Estate Association</td><td>학회</td><td>2009.10.21</td><td>서울 종로구 계동</td><td>남진</td><td>www.kura.kr</td></tr>
+          <tr><td class="label">한국부동산산업학회</td><td>Korea Real Estate Industry Society</td><td>학회</td><td>2009.07.01</td><td>서울 강남구 테헤란로</td><td>박문수</td><td>kreis.kr</td></tr>
+          <tr><td class="label">한국부동산융복합학회</td><td>Korea Real Estate Convergence Society</td><td>학회</td><td>-</td><td>서울 마포구 신수동</td><td>권대중</td><td>www.krecs.or.kr</td></tr>
+          <tr><td class="label">부동산도시연구원(건국대)</td><td>Konkuk Research Institute of Real Estate</td><td>대학부설</td><td>2007.09.01</td><td>서울 광진구 화양동 건국대</td><td>이상엽</td><td>kreus.konkuk.ac.kr</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:#999;margin-top:6px">★ 표시는 한국부동산정책학회(KREPA) 발행 학술지 및 기관입니다.</p>
+    </section>
+
+  </div><!-- /side-content -->
+</div><!-- /page-with-sidebar -->
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 / 2799-4414</p>
+        <p><span>이메일</span> admin@krepa.org</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+Chart.defaults.font.family = "'Malgun Gothic','맑은 고딕',Arial,sans-serif";
+Chart.defaults.font.size = 11;
+var BLUE='#2a5298', BL='#3a6bc8', OR='#d05a00', GR='rgba(0,0,0,0.07)';
+
+// ① IF 비교 차트
+new Chart(document.getElementById('ifChart'), {
+  type:'bar',
+  data:{
+    labels:['사회과학','예술체육','복합학','인문학','농수해양','자연과학','공학','의약학'],
+    datasets:[
+      {label:'IF(2년)',data:[1.34,1.02,0.97,0.70,0.54,0.49,0.47,0.38],
+        backgroundColor:[BLUE,BL,BL,BL,BL,BL,BL,BL],borderWidth:0.5,order:1},
+      {label:'IF(자기인용제외)',data:[1.14,0.81,0.80,0.60,0.32,0.30,0.24,0.26],
+        type:'line',borderColor:OR,backgroundColor:'transparent',
+        pointRadius:3,pointBackgroundColor:OR,borderWidth:1.5,order:0}
+    ]
+  },
+  options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:10}}},
+    scales:{y:{beginAtZero:true,grid:{color:GR}},x:{grid:{display:false}}}}
+});
+
+// ② 등재구분별 차트
+new Chart(document.getElementById('regChart'), {
+  type:'bar',
+  data:{
+    labels:['우수등재','등재','등재후보'],
+    datasets:[
+      {label:'인문사회분야',data:[39,1909,131],backgroundColor:BLUE,borderWidth:0.5},
+      {label:'과학기술분야',data:[28,785,46],backgroundColor:BL,borderWidth:0.5}
+    ]
+  },
+  options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:10}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:GR}}}}
+});
+
+// ③ 연도별 논문 추이
+new Chart(document.getElementById('yearlyChart'), {
+  type:'bar',
+  data:{
+    labels:['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+    datasets:[
+      {label:'논문수',data:[110202,109630,109878,111154,112835,113572,115568,113176,113459,114363,121618],
+        backgroundColor:BL,borderWidth:0.5,yAxisID:'y',order:1},
+      {label:'학술지수',data:[2421,2512,2562,2622,2710,2765,2842,2889,2932,2955,null],
+        type:'line',borderColor:OR,backgroundColor:'transparent',
+        pointRadius:3,pointBackgroundColor:OR,borderWidth:1.5,yAxisID:'y2',order:0}
+    ]
+  },
+  options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:10}}},
+    scales:{
+      y:{beginAtZero:false,min:100000,grid:{color:GR}},
+      y2:{position:'right',min:2000,grid:{display:false}},
+      x:{grid:{display:false}}
+    }}
+});
+
+// ③ 분야별 논문수
+new Chart(document.getElementById('fieldChart'), {
+  type:'bar',
+  data:{
+    labels:['인문학','사회과학','자연과학','공학','의약학','농수해양','예술체육','복합학'],
+    datasets:[{label:'논문수',
+      data:[398814,602889,192402,476735,333655,114596,147867,123378],
+      backgroundColor:[BL,BLUE,BL,BL,BL,BL,BL,BL],borderWidth:0.5}]
+  },
+  options:{responsive:true,plugins:{legend:{display:false}},
+    scales:{y:{beginAtZero:true,grid:{color:GR}},x:{grid:{display:false}}}}
+});
+
+// ④ 원문공개 논문수
+new Chart(document.getElementById('openChart'), {
+  type:'bar',
+  data:{
+    labels:['우수등재','등재','등재후보','기타'],
+    datasets:[
+      {label:'인문사회',data:[5552,538731,83764,24401],backgroundColor:BLUE,borderWidth:0.5},
+      {label:'과학기술',data:[3671,253015,38816,12072],backgroundColor:BL,borderWidth:0.5}
+    ]
+  },
+  options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:10}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:GR}}}}
+});
+
+// ── 스크롤 스파이 ──
+const sections = document.querySelectorAll('.content-section');
+const navLinks = document.querySelectorAll('#sideMenu a');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+
+// ── 클릭 시 부드러운 스크롤 ──
+navLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
+
+
+

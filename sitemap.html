@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사이트맵 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero { background:linear-gradient(135deg,#1a3a6b,#2a5298); color:#fff; padding:30px 0; }
+.page-hero h1 { font-size:24px; font-weight:bold; }
+.page-hero .breadcrumb { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; }
+.sitemap-wrap { max-width:1100px; margin:32px auto; padding:0 20px 60px; }
+.sitemap-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+
+.sm-col { background:#fff; border-radius:6px; box-shadow:0 1px 6px rgba(0,0,0,.08); overflow:hidden; }
+.sm-col-head {
+  background:#1a3a6b; color:#fff; padding:14px 16px;
+  font-size:14px; font-weight:bold; display:block;
+  transition:background .15s;
+}
+.sm-col-head:hover { background:#2a5298; color:#fff; }
+.sm-col-body { padding:8px 0; }
+.sm-col-body a {
+  display:block; padding:9px 16px; font-size:13px; color:#444;
+  border-bottom:1px solid #f5f5f5; transition:all .15s;
+  border-left:3px solid transparent;
+}
+.sm-col-body a:last-child { border-bottom:none; }
+.sm-col-body a:hover { color:#1a3a6b; background:#f0f5fc; border-left-color:#1a3a6b; padding-left:20px; }
+
+/* 퀵링크 행 */
+.sm-quicklinks { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; }
+.sm-ql { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; background:#f0f5fc; border:1px solid #b5d0f0; border-radius:20px; font-size:13px; color:#1a3a6b; transition:all .15s; }
+.sm-ql:hover { background:#1a3a6b; color:#fff; border-color:#1a3a6b; }
+.sm-ql-icon { font-size:14px; }
+
+@media (max-width:900px) {
+  .sitemap-grid { grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:560px) {
+  .sitemap-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="논문 제목, 저자, 키워드 검색">
+        <button aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="organization.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="join.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>사이트맵</h1>
+    <p class="breadcrumb">HOME &rsaquo; 사이트맵</p>
+  </div>
+</div>
+
+<div class="sitemap-wrap">
+
+  <!-- 퀵링크 -->
+  <div class="sm-quicklinks">
+    <a href="index.html" class="sm-ql"><span class="sm-ql-icon">🏠</span> 홈</a>
+    <a href="member_guide.html" class="sm-ql"><span class="sm-ql-icon">📋</span> 입회안내</a>
+    <a href="dues.html" class="sm-ql"><span class="sm-ql-icon">💳</span> 회비납부</a>
+    <a href="http://submissionkrepa.org/html/" target="_blank" class="sm-ql"><span class="sm-ql-icon">📤</span> 논문투고</a>
+    <a href="search.html" class="sm-ql"><span class="sm-ql-icon">🔍</span> 원문검색</a>
+    <a href="login.html" class="sm-ql"><span class="sm-ql-icon">🔑</span> 로그인</a>
+    <a href="join.html" class="sm-ql"><span class="sm-ql-icon">✍️</span> 회원가입</a>
+  </div>
+
+  <div class="sitemap-grid">
+
+    <!-- 학회안내 -->
+    <div class="sm-col">
+      <a href="greeting.html" class="sm-col-head">학회안내</a>
+      <div class="sm-col-body">
+        <a href="greeting.html">학회장 인사말</a>
+        <a href="organization.html">조직 및 임원</a>
+        <a href="contact.html">오시는 길</a>
+      </div>
+    </div>
+
+    <!-- 공지사항 -->
+    <div class="sm-col">
+      <a href="notice.html" class="sm-col-head">공지사항</a>
+      <div class="sm-col-body">
+        <a href="notice.html">공지사항</a>
+      </div>
+    </div>
+
+    <!-- 학술세미나 -->
+    <div class="sm-col">
+      <a href="seminar.html" class="sm-col-head">학술세미나</a>
+      <div class="sm-col-body">
+        <a href="seminar.html">학술대회 안내</a>
+        <a href="gallery.html">갤러리</a>
+      </div>
+    </div>
+
+    <!-- 부동산정책연구 -->
+    <div class="sm-col">
+      <a href="journal.html" class="sm-col-head">부동산정책연구</a>
+      <div class="sm-col-body">
+        <a href="journal.html">학술지 소개</a>
+        <a href="journal.html#sec-citation">인용 현황</a>
+        <a href="ethics.html">연구윤리규정</a>
+        <a href="organization.html">편집위원회</a>
+        <a href="submit_guide.html">논문투고 안내</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+
+    <!-- KCI 통계 -->
+    <div class="sm-col">
+      <a href="statistics.html" class="sm-col-head">KCI 통계</a>
+      <div class="sm-col-body">
+        <a href="statistics.html#sec-citation">학술지 인용 통계</a>
+        <a href="statistics.html#sec-institution">기관·학술지 통계</a>
+        <a href="statistics.html#sec-data">Data 구축 통계</a>
+        <a href="statistics.html#sec-open">원문공개 통계</a>
+        <a href="statistics.html#sec-realestate">부동산 관련 학술지</a>
+      </div>
+    </div>
+
+    <!-- 회원공간 -->
+    <div class="sm-col">
+      <a href="join.html" class="sm-col-head">회원공간</a>
+      <div class="sm-col-body">
+        <a href="login.html">로그인</a>
+        <a href="join.html">회원가입</a>
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="mypage.html">마이페이지</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 / 2799-4414</p>
+        <p><span>이메일</span> admin@krepa.org</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links"><a href="#">개인정보처리방침</a><a href="#">이용약관</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+

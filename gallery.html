@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>갤러리 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero { background: linear-gradient(135deg,#1a3a6b,#2a5298); color:#fff; padding:30px 0; }
+.page-hero h1 { font-size:24px; font-weight:bold; }
+.page-hero .breadcrumb { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; }
+.sub-content { background:#fff; border-radius:6px; padding:28px; margin:24px 0; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+.sub-content h2 { font-size:17px; font-weight:bold; color:#1a3a6b; border-bottom:2px solid #1a3a6b; padding-bottom:10px; margin-bottom:22px; }
+
+.gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.gallery-card { border:1px solid #e0e0e0; border-radius:6px; overflow:hidden; cursor:pointer; transition:box-shadow .2s; }
+.gallery-card:hover { box-shadow:0 4px 12px rgba(0,0,0,.15); }
+.gallery-thumb {
+  width:100%; aspect-ratio:4/3;
+  background: linear-gradient(135deg,#1a3a6b 0%,#2a5298 60%,#3a6bc8 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:rgba(255,255,255,.8); font-size:12px; gap:6px;
+}
+.gallery-thumb .gt-icon { font-size:28px; }
+.gallery-thumb .gt-year { font-size:18px; font-weight:bold; color:#fff; }
+.gallery-info { padding:10px 12px; }
+.gallery-info .gi-title { font-size:13px; font-weight:bold; color:#1a3a6b; margin-bottom:4px; line-height:1.5; }
+.gallery-info .gi-date { font-size:11px; color:#999; }
+
+/* 원본 krepa.org 링크 안내 */
+.krepa-link-notice { background:#e8f0fc; border:1px solid #b5d0f0; border-radius:4px; padding:10px 16px; font-size:12px; color:#1a3a6b; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+.krepa-link-notice a { font-weight:bold; color:#1a3a6b; text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="논문 제목, 저자, 키워드 검색">
+        <button aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="editorial.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="join.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>갤러리</h1>
+    <p class="breadcrumb">HOME &rsaquo; 학술세미나 &rsaquo; 갤러리</p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="sub-content">
+      <h2>학술대회 갤러리</h2>
+
+      <div class="krepa-link-notice">
+        &#128247; 사진 원본은 <a href="https://krepa.org/subList/32000002303" target="_blank">학회 공식 홈페이지 갤러리</a>에서 확인하실 수 있습니다.
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2025</span>
+            <span>상반기 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2025년 한국부동산정책학회 상반기 학술대회</div>
+            <div class="gi-date">2025.06.23</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb" style="background:linear-gradient(135deg,#1a5276,#2e86c1,#5dade2)">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2024</span>
+            <span>춘계 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2024년 한국부동산정책학회 춘계 학술대회</div>
+            <div class="gi-date">2024.06.23</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb" style="background:linear-gradient(135deg,#1a6a3a,#27ae60,#58d68d)">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2023</span>
+            <span>추계 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2023년 한국부동산정책학회 추계 학술대회</div>
+            <div class="gi-date">2023.12.11</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb" style="background:linear-gradient(135deg,#6a1a3a,#a93226,#e74c3c)">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2023</span>
+            <span>춘계 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2023년 한국부동산정책학회 춘계 학술대회</div>
+            <div class="gi-date">2023.06.12</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb" style="background:linear-gradient(135deg,#5a3a1a,#a0522d,#cd853f)">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2022</span>
+            <span>추계 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2022년 한국부동산정책학회 추계 학술대회</div>
+            <div class="gi-date">2022.12.17</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb" style="background:linear-gradient(135deg,#3a1a6a,#6c3483,#a569bd)">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2022</span>
+            <span>추계 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2022년 한국부동산정책학회 추계 학술대회 (2)</div>
+            <div class="gi-date">2022.12.17</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb" style="background:linear-gradient(135deg,#1a4a6a,#1f618d,#2e86c1)">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2022</span>
+            <span>추계 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2022년 한국부동산정책학회 추계 학술대회 (3)</div>
+            <div class="gi-date">2022.12.17</div>
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="window.open('https://krepa.org/subList/32000002303','_blank')">
+          <div class="gallery-thumb" style="background:linear-gradient(135deg,#2a4a1a,#1e8449,#52be80)">
+            <span class="gt-icon">&#127981;</span>
+            <span class="gt-year">2022</span>
+            <span>추계 학술대회</span>
+          </div>
+          <div class="gallery-info">
+            <div class="gi-title">2022년 한국부동산정책학회 추계 학술대회 (4)</div>
+            <div class="gi-date">2022.12.17</div>
+          </div>
+        </div>
+
+      </div><!-- /gallery-grid -->
+
+      <div style="text-align:center;margin-top:24px;">
+        <a href="https://krepa.org/subList/32000002303" target="_blank"
+           style="display:inline-block;padding:10px 28px;background:#1a3a6b;color:#fff;border-radius:4px;font-size:13px;font-weight:bold;">
+          &#128247; 전체 갤러리 보기 (krepa.org)
+        </a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 (인쇄) / 2799-4414 (온라인)</p>
+        <p><span>이메일</span> admin@krepa.org &nbsp;&nbsp; <span>창립</span> 2000년 2월 26일 &nbsp;&nbsp; <span>학회장</span> 원재웅</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+        <a href="sitemap.html">사이트맵</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
+

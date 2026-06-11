@@ -1,0 +1,677 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>원문검색 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page-hero { background: linear-gradient(135deg,#1a3a6b,#2a5298); color:#fff; padding:30px 0; }
+.page-hero h1 { font-size:24px; font-weight:bold; }
+.page-hero .breadcrumb { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; }
+
+/* 2열 레이아웃 */
+.search-layout { display:flex; gap:20px; align-items:flex-start; margin:28px 0 40px; }
+.search-sidebar { width:220px; flex-shrink:0; }
+.search-main { flex:1; min-width:0; }
+
+/* 학술지 정보 패널 */
+.journal-info-panel { background:#fff; border-radius:6px; box-shadow:0 1px 6px rgba(0,0,0,.08); overflow:hidden; margin-bottom:16px; }
+.jip-head { background:#1a3a6b; color:#fff; padding:12px 16px; font-size:13px; font-weight:bold; }
+.jip-body { padding:0; }
+.jip-row { display:flex; padding:10px 16px; border-bottom:1px solid #f0f0f0; font-size:12px; }
+.jip-row:last-child { border-bottom:none; }
+.jip-label { color:#888; width:68px; flex-shrink:0; }
+.jip-val { color:#333; font-weight:500; line-height:1.5; }
+
+/* 권호 셀렉터 */
+.volume-panel { background:#fff; border-radius:6px; box-shadow:0 1px 6px rgba(0,0,0,.08); overflow:hidden; }
+.vp-head { background:#2a5298; color:#fff; padding:12px 16px; font-size:13px; font-weight:bold; }
+.vp-body { padding:12px; }
+.vp-body select { width:100%; padding:8px 10px; border:1px solid #ccc; border-radius:3px; font-size:12px; font-family:inherit; }
+.vp-body select:focus { outline:none; border-color:#1a3a6b; }
+.btn-vol-search { width:100%; margin-top:8px; padding:9px; background:#1a3a6b; color:#fff; border:none; border-radius:3px; font-size:13px; font-weight:bold; cursor:pointer; font-family:inherit; }
+.btn-vol-search:hover { background:#2a5298; }
+
+/* 검색 박스 */
+.search-section { background:#fff; border-radius:0 0 6px 6px; padding:20px 24px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+.search-row { display:flex; gap:8px; margin-bottom:10px; }
+.search-row select { padding:9px 12px; border:1px solid #ccc; border-radius:3px; font-size:13px; font-family:inherit; background:#fff; min-width:110px; }
+.search-row input[type=text] { flex:1; padding:9px 14px; border:1px solid #ccc; border-radius:3px; font-size:13px; font-family:inherit; }
+.search-row input[type=text]:focus, .search-row select:focus { outline:none; border-color:#1a3a6b; }
+.btn-search { padding:9px 24px; background:#1a3a6b; color:#fff; border:none; border-radius:3px; font-size:14px; font-weight:bold; cursor:pointer; font-family:inherit; }
+.btn-search:hover { background:#2a5298; }
+.search-filters { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:#555; }
+.search-filters label { display:flex; align-items:center; gap:5px; cursor:pointer; }
+.search-filters input[type=checkbox] { accent-color:#1a3a6b; }
+
+/* API 키 설정 안내 */
+.api-notice { background:#fff8e1; border:1px solid #f0c040; border-radius:4px; padding:12px 16px; font-size:12px; color:#7a5c00; margin-bottom:12px; }
+.api-notice .api-key-row { display:flex; gap:8px; margin-top:8px; }
+.api-notice input { padding:5px 10px; border:1px solid #ccc; border-radius:3px; font-size:12px; font-family:inherit; width:240px; }
+.api-notice button { padding:5px 14px; background:#1a3a6b; color:#fff; border:none; border-radius:3px; font-size:12px; cursor:pointer; font-family:inherit; }
+
+/* 결과 영역 */
+.result-section { background:#fff; border-radius:6px; padding:20px 24px; margin-bottom:24px; box-shadow:0 1px 6px rgba(0,0,0,.08); min-height:200px; }
+.result-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:2px solid #1a3a6b; padding-bottom:10px; }
+.result-header h3 { font-size:15px; font-weight:bold; color:#1a3a6b; }
+.result-count { font-size:13px; color:#666; }
+.result-count em { color:#d05a00; font-weight:bold; font-style:normal; }
+
+.paper-list { display:flex; flex-direction:column; gap:0; }
+.paper-item { padding:14px 0; border-bottom:1px solid #eee; }
+.paper-item:last-child { border-bottom:none; }
+.paper-title { font-size:14px; font-weight:bold; color:#1a3a6b; margin-bottom:5px; cursor:pointer; line-height:1.5; }
+.paper-title:hover { text-decoration:underline; }
+.paper-meta { font-size:12px; color:#777; display:flex; gap:12px; flex-wrap:wrap; }
+.paper-meta span { display:flex; align-items:center; gap:3px; }
+.paper-tag { display:inline-block; font-size:10px; background:#e8f0fc; color:#1a3a6b; padding:1px 7px; border-radius:10px; margin-right:4px; }
+.paper-abstract { font-size:12px; color:#555; margin-top:6px; line-height:1.7; }
+.paper-actions { margin-top:6px; display:flex; gap:8px; }
+.btn-small { font-size:11px; padding:3px 10px; border:1px solid #1a3a6b; color:#1a3a6b; border-radius:3px; cursor:pointer; background:#fff; font-family:inherit; }
+.btn-small:hover { background:#1a3a6b; color:#fff; }
+
+/* 페이지네이션 */
+.pagination { display:flex; justify-content:center; gap:4px; margin-top:20px; }
+.pagination button { padding:6px 12px; border:1px solid #ddd; background:#fff; color:#333; border-radius:3px; cursor:pointer; font-size:13px; font-family:inherit; }
+.pagination button.active { background:#1a3a6b; color:#fff; border-color:#1a3a6b; font-weight:bold; }
+.pagination button:hover:not(.active) { background:#e8f0fc; border-color:#1a3a6b; }
+
+/* 빈 상태 / 로딩 */
+.state-empty { text-align:center; color:#aaa; padding:40px 20px; font-size:13px; }
+.state-empty .empty-icon { font-size:36px; display:block; margin-bottom:10px; }
+.state-loading { text-align:center; padding:40px 20px; color:#1a3a6b; font-size:13px; }
+.spinner { display:inline-block; width:24px; height:24px; border:3px solid #e0e0e0; border-top-color:#1a3a6b; border-radius:50%; animation:spin .8s linear infinite; vertical-align:middle; margin-right:8px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* 탭 */
+.search-tabs { display:flex; gap:0; border-bottom:2px solid #1a3a6b; }
+.search-tabs button { padding:9px 20px; font-size:13px; border:1px solid #ddd; border-bottom:none; margin-right:3px; border-radius:3px 3px 0 0; background:#f7f7f7; color:#555; cursor:pointer; font-family:inherit; }
+.search-tabs button.active { background:#1a3a6b; color:#fff; border-color:#1a3a6b; font-weight:bold; }
+.search-tabs button:hover:not(.active) { background:#e8f0fc; }
+
+@media (max-width:760px) {
+  .search-layout { flex-direction:column; }
+  .search-sidebar { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" id="headerSearchInput" placeholder="논문 제목, 저자, 키워드 검색">
+        <button onclick="headerSearch()" aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="editorial.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="join.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>논문 원문 검색</h1>
+    <p class="breadcrumb">HOME &rsaquo; 부동산정책연구 &rsaquo; 원문검색</p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="search-layout">
+
+      <!-- 사이드바: 학술지 정보 + 권호 선택 -->
+      <aside class="search-sidebar">
+
+        <div class="journal-info-panel">
+          <div class="jip-head">학술지 정보</div>
+          <div class="jip-body">
+            <div class="jip-row"><span class="jip-label">학술지명</span><span class="jip-val">부동산정책연구</span></div>
+            <div class="jip-row"><span class="jip-label">ISSN(인쇄)</span><span class="jip-val">1229-7704</span></div>
+            <div class="jip-row"><span class="jip-label">ISSN(온라인)</span><span class="jip-val">2799-4414</span></div>
+            <div class="jip-row"><span class="jip-label">등재정보</span><span class="jip-val">KCI 등재</span></div>
+            <div class="jip-row"><span class="jip-label">간행물유형</span><span class="jip-val">학술저널</span></div>
+            <div class="jip-row"><span class="jip-label">발행기관</span><span class="jip-val">한국부동산정책학회</span></div>
+            <div class="jip-row"><span class="jip-label">발행주기</span><span class="jip-val">연3회</span></div>
+            <div class="jip-row"><span class="jip-label">창간연도</span><span class="jip-val">2000년</span></div>
+          </div>
+        </div>
+
+        <div class="volume-panel">
+          <div class="vp-head">권호 검색</div>
+          <div class="vp-body">
+            <select id="volumeSelect">
+              <option value="">-- 권호 선택 --</option>
+              <option value="27,1">제27집 제1호 (2026)</option>
+              <option value="26,3">제26집 제3호 (2025)</option>
+              <option value="26,2">제26집 제2호 (2025)</option>
+              <option value="26,1">제26집 제1호 (2025)</option>
+              <option value="25,3">제25집 제3호 (2024)</option>
+              <option value="25,2">제25집 제2호 (2024)</option>
+              <option value="25,1">제25집 제1호 (2024)</option>
+              <option value="24,3">제24집 제3호 (2023)</option>
+              <option value="24,2">제24집 제2호 (2023)</option>
+              <option value="24,1">제24집 제1호 (2023)</option>
+              <option value="23,3">제23집 제3호 (2022)</option>
+              <option value="23,2">제23집 제2호 (2022)</option>
+              <option value="23,1">제23집 제1호 (2022)</option>
+              <option value="22,3">제22집 제3호 (2021)</option>
+              <option value="22,2">제22집 제2호 (2021)</option>
+              <option value="22,1">제22집 제1호 (2021)</option>
+              <option value="21,3">제21집 제3호 (2020)</option>
+              <option value="21,2">제21집 제2호 (2020)</option>
+              <option value="21,1">제21집 제1호 (2020)</option>
+              <option value="20,3">제20집 제3호 (2019)</option>
+              <option value="20,2">제20집 제2호 (2019)</option>
+              <option value="20,1">제20집 제1호 (2019)</option>
+              <option value="19,3">제19집 제3호 (2018)</option>
+              <option value="19,2">제19집 제2호 (2018)</option>
+              <option value="19,1">제19집 제1호 (2018)</option>
+              <option value="18,3">제18집 제3호 (2017)</option>
+              <option value="18,2">제18집 제2호 (2017)</option>
+              <option value="18,1">제18집 제1호 (2017)</option>
+              <option value="17,3">제17집 제3호 (2016)</option>
+              <option value="17,2">제17집 제2호 (2016)</option>
+              <option value="17,1">제17집 제1호 (2016)</option>
+              <option value="16,3">제16집 제3호 (2015)</option>
+              <option value="16,2">제16집 제2호 (2015)</option>
+              <option value="16,1">제16집 제1호 (2015)</option>
+              <option value="15,3">제15집 제3호 (2014)</option>
+              <option value="15,2">제15집 제2호 (2014)</option>
+              <option value="15,1">제15집 제1호 (2014)</option>
+              <option value="14,3">제14집 제3호 (2013)</option>
+              <option value="14,2">제14집 제2호 (2013)</option>
+              <option value="14,1">제14집 제1호 (2013)</option>
+              <option value="13,2">제13집 제2호 (2012)</option>
+              <option value="13,1">제13집 제1호 (2012)</option>
+              <option value="12,2">제12집 제2호 (2011)</option>
+              <option value="12,1">제12집 제1호 (2011)</option>
+              <option value="11,2">제11집 제2호 (2010)</option>
+              <option value="11,1">제11집 제1호 (2010)</option>
+            </select>
+            <button class="btn-vol-search" onclick="doVolumeSearch()">해당 권호 논문 보기</button>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- 메인: 탭 + 검색 + 결과 -->
+      <div class="search-main">
+
+        <!-- 검색 탭 -->
+        <div class="search-tabs">
+          <button class="active" onclick="switchTab('krepa',this)">부동산정책연구</button>
+          <button onclick="switchTab('kci',this)">KCI 전체 검색</button>
+        </div>
+
+        <!-- KCI API 키 설정 -->
+        <div class="api-notice" id="apiNotice">
+          <strong>&#128273; KCI Open API 키 설정</strong> — 한국연구재단에서 발급받은 API 키를 입력하면 실시간 논문 검색이 활성화됩니다.
+          <div class="api-key-row">
+            <input type="text" id="apiKeyInput" placeholder="KCI Open API Key 입력" value="">
+            <button onclick="saveApiKey()">저장</button>
+            <span id="apiKeyStatus" style="line-height:28px;font-size:11px;"></span>
+          </div>
+        </div>
+
+        <!-- 검색 섹션 -->
+        <div class="search-section">
+          <div class="search-row">
+            <select id="searchField">
+              <option value="title">제목</option>
+              <option value="author">저자</option>
+              <option value="abstract">초록/키워드</option>
+              <option value="all">전체</option>
+            </select>
+            <input type="text" id="mainSearchInput" placeholder="검색어를 입력하세요 (예: 부동산 정책, 주택시장)" onkeydown="if(event.key==='Enter')doSearch()">
+            <button class="btn-search" onclick="doSearch()">&#128269; 검색</button>
+          </div>
+          <div class="search-filters">
+            <label>발행연도:
+              <select id="yearFrom" style="padding:4px 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;">
+                <option value="">전체</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2010">2010 이전</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="chkOpenAccess"> 원문공개 논문만</label>
+            <label>정렬:
+              <select id="sortBy" style="padding:4px 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;">
+                <option value="relevance">관련도순</option>
+                <option value="date">최신순</option>
+                <option value="cite">피인용순</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- 검색 결과 -->
+        <div class="result-section">
+          <div class="result-header">
+            <h3 id="resultTitle">검색 결과</h3>
+            <span class="result-count" id="resultCount"></span>
+          </div>
+          <div id="resultArea">
+            <div class="state-empty">
+              <span class="empty-icon">&#128270;</span>
+              검색어를 입력하거나 왼쪽에서 권호를 선택해 주세요.<br>
+              <span style="font-size:11px;color:#bbb;margin-top:6px;display:block;">부동산정책연구에 수록된 논문을 KCI Open API로 검색합니다.</span>
+            </div>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+
+      </div><!-- /.search-main -->
+    </div><!-- /.search-layout -->
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 (인쇄) / 2799-4414 (온라인)</p>
+        <p><span>이메일</span> admin@krepa.org &nbsp;&nbsp; <span>창립</span> 2000년 2월 26일 &nbsp;&nbsp; <span>학회장</span> 원재웅</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+        <a href="sitemap.html">사이트맵</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── 설정 ──────────────────────────────────────────────
+const KREPA_ISSN = '1229-7704';            // 부동산정책연구 ISSN
+const KCI_API_BASE = 'https://open.kci.go.kr/po/openapi/openApiSearch.kci';
+const ITEMS_PER_PAGE = 10;
+
+let currentTab = 'krepa';
+let currentPage = 1;
+let lastQuery = {};
+let apiKey = localStorage.getItem('kci_api_key') || '';
+
+// 페이지 로드 시 API 키 복원
+window.addEventListener('load', function() {
+  if (apiKey) {
+    document.getElementById('apiKeyInput').value = apiKey;
+    document.getElementById('apiKeyStatus').textContent = '✔ API 키 저장됨';
+    document.getElementById('apiKeyStatus').style.color = '#2a7a2a';
+  }
+  // URL 파라미터로 검색어 전달 지원
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q');
+  if (q) {
+    document.getElementById('mainSearchInput').value = q;
+    doSearch();
+  }
+});
+
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key) { alert('API 키를 입력해주세요.'); return; }
+  apiKey = key;
+  localStorage.setItem('kci_api_key', key);
+  document.getElementById('apiKeyStatus').textContent = '✔ 저장 완료';
+  document.getElementById('apiKeyStatus').style.color = '#2a7a2a';
+}
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.search-tabs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  clearResults();
+}
+
+function doVolumeSearch() {
+  const val = document.getElementById('volumeSelect').value;
+  if (!val) { alert('권호를 선택해주세요.'); return; }
+  const [vol, num] = val.split(',');
+  const label = document.getElementById('volumeSelect').selectedOptions[0].text;
+  if (!apiKey) {
+    showDemoResultsByVolume(vol, num, label);
+    return;
+  }
+  currentPage = 1;
+  lastQuery = { keyword: '', field: 'title', year: '', openAccess: false, sort: 'date', vol, num };
+  fetchKci(lastQuery, 1);
+  document.getElementById('resultTitle').textContent = label + ' 수록 논문';
+}
+
+function showDemoResultsByVolume(vol, num, label) {
+  document.getElementById('resultTitle').textContent = label + ' 수록 논문 (데모)';
+  document.getElementById('resultCount').innerHTML = `<span style="color:#d05a00;font-size:11px;">⚠ API 키 미설정 — 데모 데이터입니다</span>`;
+  const demo = [
+    { title:'부동산 정책 변화에 따른 주택시장 반응 분석', authors:'김철수, 이영희', pages:'1~28', doi:'' },
+    { title:'도시재생사업이 인근 주거지 부동산 가격에 미치는 영향', authors:'박민준', pages:'29~54', doi:'' },
+    { title:'공공임대주택 입지특성과 주거만족도 연구', authors:'최수진, 정호성', pages:'55~78', doi:'' },
+  ];
+  let html = '<div class="paper-list">';
+  demo.forEach(p => {
+    html += `<div class="paper-item">
+      <div class="paper-title">${escHtml(p.title)}</div>
+      <div class="paper-meta">
+        <span>&#128100; ${escHtml(p.authors)}</span>
+        <span>&#128197; ${label}</span>
+        <span>pp. ${p.pages}</span>
+        <span class="paper-tag">부동산정책연구</span>
+      </div>
+      <div class="paper-actions">
+        <button class="btn-small" onclick="alert('API 키를 설정하면 KCI 상세 페이지로 연결됩니다.')">KCI 상세</button>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('resultArea').innerHTML = html;
+  document.getElementById('pagination').innerHTML = '';
+}
+
+function headerSearch() {
+  const q = document.getElementById('headerSearchInput').value.trim();
+  if (q) { location.href = 'search.html?q=' + encodeURIComponent(q); }
+}
+
+function clearResults() {
+  document.getElementById('resultArea').innerHTML = `
+    <div class="state-empty">
+      <span class="empty-icon">&#128270;</span>
+      검색어를 입력하고 검색 버튼을 눌러주세요.
+    </div>`;
+  document.getElementById('resultCount').textContent = '';
+  document.getElementById('pagination').innerHTML = '';
+}
+
+function doSearch(page) {
+  const keyword = document.getElementById('mainSearchInput').value.trim();
+  if (!keyword) { alert('검색어를 입력해주세요.'); return; }
+  if (!apiKey) {
+    showDemoResults(keyword);
+    return;
+  }
+  currentPage = page || 1;
+  lastQuery = {
+    keyword,
+    field: document.getElementById('searchField').value,
+    year: document.getElementById('yearFrom').value,
+    openAccess: document.getElementById('chkOpenAccess').checked,
+    sort: document.getElementById('sortBy').value
+  };
+  fetchKci(lastQuery, currentPage);
+}
+
+// ── KCI Open API 호출 ─────────────────────────────────
+function buildApiUrl(q, page) {
+  const params = new URLSearchParams({
+    apiCode: 'articleSearch',
+    key: apiKey,
+    displayCount: ITEMS_PER_PAGE,
+    page: page,
+  });
+  // 제목/저자/초록 필드 매핑
+  const fieldMap = { title:'title', author:'author', abstract:'abstractOrKeyword', all:'' };
+  const fieldKey = fieldMap[q.field] || 'title';
+  if (fieldKey) params.set(fieldKey, q.keyword);
+  else params.set('title', q.keyword);  // 전체검색 fallback
+
+  // 학술지 한정 (부동산정책연구 탭)
+  if (currentTab === 'krepa') params.set('journalIssn', KREPA_ISSN);
+
+  // 발행연도 필터
+  if (q.year) params.set('startYear', q.year);
+
+  return KCI_API_BASE + '?' + params.toString();
+}
+
+async function fetchKci(q, page) {
+  showLoading();
+  try {
+    const url = buildApiUrl(q, page);
+    // CORS 우회: JSONP 또는 서버 프록시 필요. 직접 호출 시도.
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const xml = new DOMParser().parseFromString(text, 'text/xml');
+    renderXmlResults(xml, q.keyword);
+  } catch(e) {
+    // CORS 차단 시 안내
+    if (e.message.includes('Failed to fetch') || e.message.includes('NetworkError')) {
+      showCorsNotice();
+    } else {
+      showError(e.message);
+    }
+  }
+}
+
+function renderXmlResults(xml, keyword) {
+  const total = parseInt(xml.querySelector('totalCount')?.textContent || '0');
+  const articles = xml.querySelectorAll('article');
+
+  document.getElementById('resultTitle').textContent =
+    (currentTab === 'krepa' ? '부동산정책연구' : 'KCI') + ' 검색 결과';
+  document.getElementById('resultCount').innerHTML =
+    total > 0 ? `총 <em>${total.toLocaleString()}</em>건` : '';
+
+  if (articles.length === 0) {
+    document.getElementById('resultArea').innerHTML = `
+      <div class="state-empty">
+        <span class="empty-icon">&#128270;</span>
+        "<strong>${escHtml(keyword)}</strong>"에 대한 검색 결과가 없습니다.
+      </div>`;
+    document.getElementById('pagination').innerHTML = '';
+    return;
+  }
+
+  let html = '<div class="paper-list">';
+  articles.forEach(a => {
+    const title = a.querySelector('title')?.textContent || '';
+    const authors = Array.from(a.querySelectorAll('author')).map(au => au.textContent).join(', ');
+    const journal = a.querySelector('journalName')?.textContent || '';
+    const year = a.querySelector('publicationYear')?.textContent || '';
+    const vol = a.querySelector('volume')?.textContent || '';
+    const num = a.querySelector('number')?.textContent || '';
+    const pages = a.querySelector('startPage')?.textContent
+      ? (a.querySelector('startPage').textContent + '~' + (a.querySelector('endPage')?.textContent || ''))
+      : '';
+    const abstract = a.querySelector('abstract')?.textContent || '';
+    const doi = a.querySelector('doi')?.textContent || '';
+    const kciLink = a.querySelector('kciLink')?.textContent || '';
+
+    html += `<div class="paper-item">
+      <div class="paper-title" onclick="window.open('${escHtml(kciLink || '#')}','_blank')">${highlight(escHtml(title), keyword)}</div>
+      <div class="paper-meta">
+        <span>&#128100; ${escHtml(authors)}</span>
+        <span>&#128197; ${year}${vol ? ' · 제'+vol+'권' : ''}${num ? ' 제'+num+'호' : ''}</span>
+        ${pages ? `<span>pp. ${escHtml(pages)}</span>` : ''}
+        ${doi ? `<span>DOI: ${escHtml(doi)}</span>` : ''}
+      </div>
+      ${abstract ? `<div class="paper-abstract">${highlight(escHtml(abstract.substring(0,200)), keyword)}${abstract.length>200?'…':''}</div>` : ''}
+      <div class="paper-actions">
+        ${kciLink ? `<button class="btn-small" onclick="window.open('${escHtml(kciLink)}','_blank')">KCI 상세</button>` : ''}
+        ${doi ? `<button class="btn-small" onclick="window.open('https://doi.org/${escHtml(doi)}','_blank')">원문 보기</button>` : ''}
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('resultArea').innerHTML = html;
+
+  // 페이지네이션
+  renderPagination(total);
+}
+
+function renderPagination(total) {
+  const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
+  if (totalPages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+  const maxBtns = 10;
+  const start = Math.max(1, currentPage - Math.floor(maxBtns/2));
+  const end = Math.min(totalPages, start + maxBtns - 1);
+  let html = '';
+  if (currentPage > 1) html += `<button onclick="doSearch(${currentPage-1})">&lsaquo;</button>`;
+  for (let i = start; i <= end; i++) {
+    html += `<button class="${i===currentPage?'active':''}" onclick="doSearch(${i})">${i}</button>`;
+  }
+  if (currentPage < totalPages) html += `<button onclick="doSearch(${currentPage+1})">&rsaquo;</button>`;
+  document.getElementById('pagination').innerHTML = html;
+}
+
+// ── CORS 우회 안내 ────────────────────────────────────
+function showCorsNotice() {
+  document.getElementById('resultArea').innerHTML = `
+    <div style="padding:20px;background:#fff3cd;border:1px solid #ffc107;border-radius:4px;font-size:13px;color:#664d03;">
+      <strong>&#9888; CORS 제한 안내</strong><br><br>
+      브라우저 보안 정책으로 KCI API를 직접 호출할 수 없습니다.<br>
+      아래 방법 중 하나를 선택해주세요:<br><br>
+      <strong>방법 1.</strong> 학회 서버에 <code>/api/kci-proxy</code> 프록시 엔드포인트 설치 (권장)<br>
+      <strong>방법 2.</strong> KCI 포털에서 <a href="https://www.kci.go.kr" target="_blank" style="color:#1a3a6b">직접 검색</a>하기<br>
+      <strong>방법 3.</strong> CORS 허용 크롬 확장 설치 (개발 환경 전용)
+    </div>`;
+}
+
+// ── API 키 없을 때 데모 결과 ───────────────────────────
+function showDemoResults(keyword) {
+  document.getElementById('resultTitle').textContent = '부동산정책연구 검색 결과 (데모)';
+  document.getElementById('resultCount').innerHTML = `
+    <span style="color:#d05a00;font-size:11px;">⚠ API 키 미설정 — 데모 데이터입니다</span>`;
+
+  const demo = [
+    { title:'서울시 아파트 가격 결정요인 분석: 부동산 정책 변화를 중심으로', authors:'김철수, 이영희', year:'2025', vol:'26', num:'3', pages:'1~28', doi:'10.37231/kjiaps.26.3.1' },
+    { title:'주택임대차보호법 개정이 전세시장에 미치는 영향', authors:'박민준, 최수진', year:'2025', vol:'26', num:'2', pages:'45~70', doi:'10.37231/kjiaps.26.2.45' },
+    { title:'공공임대주택 공급정책의 주거안정 효과 분석', authors:'정호성', year:'2024', vol:'25', num:'3', pages:'89~114', doi:'10.37231/kjiaps.25.3.89' },
+    { title:'부동산 세제 개편과 주택수요 변화 연구', authors:'한지영, 오승현', year:'2024', vol:'25', num:'2', pages:'33~58', doi:'' },
+    { title:'스마트시티 개발이 주변 부동산 가치에 미치는 영향', authors:'류승기', year:'2023', vol:'24', num:'3', pages:'201~224', doi:'' },
+  ].filter(p => p.title.includes(keyword) || p.authors.includes(keyword) || true);
+
+  let html = '<div class="paper-list">';
+  demo.forEach(p => {
+    html += `<div class="paper-item">
+      <div class="paper-title">${highlight(escHtml(p.title), keyword)}</div>
+      <div class="paper-meta">
+        <span>&#128100; ${escHtml(p.authors)}</span>
+        <span>&#128197; ${p.year} · 제${p.vol}권 제${p.num}호</span>
+        <span>pp. ${p.pages}</span>
+        <span class="paper-tag">부동산정책연구</span>
+      </div>
+      <div class="paper-actions">
+        ${p.doi ? `<button class="btn-small" onclick="window.open('https://doi.org/${p.doi}','_blank')">원문 보기</button>` : ''}
+        <button class="btn-small" onclick="alert('API 키를 설정하면 KCI 상세 페이지로 연결됩니다.')">KCI 상세</button>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('resultArea').innerHTML = html;
+}
+
+function showLoading() {
+  document.getElementById('resultArea').innerHTML =
+    `<div class="state-loading"><span class="spinner"></span>검색 중...</div>`;
+  document.getElementById('resultCount').textContent = '';
+  document.getElementById('pagination').innerHTML = '';
+}
+
+function showError(msg) {
+  document.getElementById('resultArea').innerHTML =
+    `<div class="state-empty" style="color:#c00;">&#9888; 오류: ${escHtml(msg)}</div>`;
+}
+
+function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function highlight(text, keyword) {
+  if (!keyword) return text;
+  const re = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+  return text.replace(re, '<mark style="background:#fff3b0;padding:0 1px">$1</mark>');
+}
+</script>
+</body>
+</html>
+
+
+

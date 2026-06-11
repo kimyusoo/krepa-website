@@ -1,0 +1,515 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부동산정책연구 - 한국부동산정책학회</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/journal.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ── 페이지 레이아웃 ── */
+.page-title-bar { background:linear-gradient(135deg,#1a3a6b,#2a5298); color:#fff; padding:30px 0; }
+.page-title-bar h1 { font-size:24px; font-weight:bold; }
+.page-title-bar .breadcrumb { font-size:12px; color:rgba(255,255,255,.7); margin-top:6px; }
+.page-title-bar .breadcrumb a { color:rgba(255,255,255,.7); }
+
+.page-with-sidebar { display:flex; align-items:flex-start; gap:0; max-width:1100px; margin:28px auto; padding:0 20px; }
+
+/* ── 왼쪽 사이드바 ── */
+.side-nav { width:180px; flex-shrink:0; position:sticky; top:80px; }
+.side-nav-title { background:#1a3a6b; color:#fff; font-size:13px; font-weight:bold; padding:11px 16px; border-radius:4px 4px 0 0; }
+.side-nav ul { list-style:none; margin:0; padding:0; border:1px solid #dde4f0; border-top:none; border-radius:0 0 4px 4px; background:#fff; }
+.side-nav ul li a {
+  display:block; padding:11px 16px; font-size:13px; color:#444;
+  border-bottom:1px solid #eef1f7; transition:all .15s;
+  border-left:3px solid transparent;
+}
+.side-nav ul li:last-child a { border-bottom:none; }
+.side-nav ul li a:hover { background:#f0f5fc; color:#1a3a6b; }
+.side-nav ul li a.active {
+  background:#f0f5fc; color:#1a3a6b; font-weight:bold;
+  border-left-color:#1a3a6b;
+}
+
+/* ── 오른쪽 콘텐츠 ── */
+.side-content { flex:1; min-width:0; padding-left:24px; }
+.content-section { margin-bottom:48px; scroll-margin-top:90px; }
+.content-section:last-child { margin-bottom:80px; }
+.cs-heading {
+  font-size:18px; font-weight:bold; color:#1a3a6b;
+  border-left:4px solid #1a3a6b; padding-left:12px;
+  margin-bottom:20px; padding-bottom:10px;
+  border-bottom:1px solid #e0e8f5;
+}
+
+/* stat 스타일 재사용 */
+.stat-summary-row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+.summary-box { flex:1; min-width:130px; background:#f7f9fc; border:1px solid #dde4f0; border-radius:6px; padding:14px; text-align:center; }
+.summary-box .s-num { display:block; font-size:22px; font-weight:bold; color:#1a3a6b; margin-bottom:4px; }
+.summary-box .s-label { display:block; font-size:11px; color:#777; }
+.section-heading { font-size:14px; font-weight:bold; color:#1a3a6b; background:#f7f9fc; border-left:3px solid #1a3a6b; padding:7px 12px; margin:16px 0 10px; }
+.section-heading .dt { font-size:11px; font-weight:normal; color:#888; margin-left:8px; }
+.kci-table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px; }
+.kci-table th { background:#1a3a6b; color:#fff; padding:8px 12px; text-align:left; font-weight:bold; font-size:12px; }
+.kci-table th.sub { background:#2a5298; }
+.kci-table td { padding:7px 12px; border-bottom:1px solid #eee; }
+.kci-table tr:hover td { background:#f7faff; }
+.kci-table td.label { font-weight:500; color:#333; }
+.kci-table td.hl { font-weight:bold; color:#1a3a6b; }
+.kci-table tr.total td { background:#e8f0fc; font-weight:bold; }
+.chart-box { background:#f7f9fc; border:1px solid #dde4f0; border-radius:6px; padding:16px; margin:10px 0; }
+.chart-box-title { font-size:12px; color:#666; margin-bottom:10px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="login.html">로그인</a><span class="sep">|</span>
+      <a href="join.html">회원가입</a><span class="sep">|</span>
+      <a href="sitemap.html">사이트맵</a><span class="sep">|</span>
+      <a href="index_en.html">English</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-text">
+        <span class="logo-kr">한국부동산정책학회</span>
+        <span class="logo-en-sub">Korea Real Estate Policy Association</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="논문 제목, 저자, 키워드 검색">
+        <button onclick="doSearch()" aria-label="검색">&#128269;</button>
+      </div>
+      <div class="quick-links">
+        <a href="member_guide.html">입회안내</a>
+        <a href="dues.html">회비납부</a>
+        <a href="http://submissionkrepa.org/html/" target="_blank">논문투고</a>
+        <a href="search.html">원문검색</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a href="greeting.html">학회안내</a>
+        <ul class="dropdown">
+          <li><a href="greeting.html">학회장 인사말</a></li>
+          <li><a href="organization.html">조직 및 임원</a></li>
+          <li><a href="contact.html">오시는 길</a></li>
+        </ul>
+      </li>
+      <li><a href="notice.html">공지사항</a>
+        <ul class="dropdown">
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="news.html">학회소식</a></li>
+        </ul>
+      </li>
+      <li><a href="seminar.html">학술세미나</a>
+        <ul class="dropdown">
+          <li><a href="seminar.html">학술대회 안내</a></li>
+          <li><a href="gallery.html">갤러리</a></li>
+        </ul>
+      </li>
+      <li><a href="journal.html" style="background:#2a5298">부동산정책연구</a>
+        <ul class="dropdown">
+          <li><a href="journal.html">학술지 소개</a></li>
+          <li><a href="ethics.html">연구윤리규정</a></li>
+          <li><a href="editorial.html">편집위원회</a></li>
+          <li><a href="submit_guide.html">논문투고 안내</a></li>
+          <li><a href="http://submissionkrepa.org/html/" target="_blank">논문투고 시스템</a></li>
+          <li><a href="search.html">원문검색</a></li>
+        </ul>
+      </li>
+      <li><a href="statistics.html">KCI 통계</a></li>
+      <li><a href="join.html">회원공간</a>
+        <ul class="dropdown">
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="mypage.html">마이페이지</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-title-bar">
+  <div class="container">
+    <h1>부동산정책연구</h1>
+    <p class="breadcrumb"><a href="index.html">홈</a> &rsaquo; 부동산정책연구</p>
+  </div>
+</div>
+
+<div class="page-with-sidebar">
+
+  <!-- ── 왼쪽 사이드바 ── -->
+  <aside class="side-nav">
+    <div class="side-nav-title">부동산정책연구</div>
+    <ul id="sideMenu">
+      <li><a href="#sec-intro" class="active">학술지 소개</a></li>
+      <li><a href="#sec-citation">인용 현황</a></li>
+      <li><a href="#sec-guide">논문 투고 안내</a></li>
+      <li><a href="#sec-editorial">편집위원회</a></li>
+    </ul>
+  </aside>
+
+  <!-- ── 오른쪽 콘텐츠 ── -->
+  <div class="side-content">
+
+    <!-- ① 학술지 소개 -->
+    <section id="sec-intro" class="content-section">
+      <h2 class="cs-heading">학술지 소개</h2>
+
+      <div class="journal-profile">
+        <div class="jp-cover">
+          <div class="jp-cover-img">
+            <span class="jp-spine"></span>
+            <span class="jp-vol">제26집 제3호</span>
+            <span class="jp-name">부동산<br>정책연구</span>
+            <span class="jp-name-en">2025년 12월</span>
+          </div>
+          <div class="jp-cover-actions">
+            <a href="search.html" class="jp-btn">최신호 논문 보기</a>
+            <a href="http://submissionkrepa.org/html/" target="_blank" class="jp-btn">논문 투고하기</a>
+          </div>
+        </div>
+        <div class="jp-info">
+          <table class="info-table">
+            <tr><th>학술지명 (국문)</th><td><strong>부동산정책연구</strong></td></tr>
+            <tr><th>학술지명 (영문)</th><td>Journal of Real Estate Policy Research</td></tr>
+            <tr><th>발행기관</th><td>한국부동산정책학회</td></tr>
+            <tr><th>등재 구분</th><td><span class="kci-badge">KCI 등재</span></td></tr>
+            <tr><th>ISSN (인쇄)</th><td>1229-7704</td></tr>
+            <tr><th>ISSN (온라인)</th><td>2799-4414</td></tr>
+            <tr><th>최신호</th><td><strong>제26집 제3호 (2025년 12월)</strong></td></tr>
+            <tr><th>창간연도</th><td>2000년</td></tr>
+            <tr><th>발행 횟수</th><td>연 3회 (4월 / 8월 / 12월)</td></tr>
+            <tr><th>주제분야</th><td>사회과학 &gt; 기타사회과학 (경제학)</td></tr>
+            <tr><th>학회장</th><td>원재웅</td></tr>
+            <tr><th>편집위원장</th><td>전재범 (강원대학교 교수)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-heading" style="margin-top:24px">학술지 소개</div>
+      <div class="journal-desc">
+        <p>《부동산정책연구》는 한국부동산정책학회가 발행하는 한국연구재단 KCI 등재학술지로, 부동산 정책 분야의 이론적·실증적 연구 성과를 발표하는 학술 플랫폼입니다.</p>
+        <p>2000년 창간 이래 부동산 시장, 주거 정책, 토지 이용, 부동산 금융 등 부동산 정책 전반에 걸친 다양한 연구를 게재하고 있으며, 연 3회 발행을 통해 최신 연구 동향을 신속하게 반영합니다.</p>
+        <p>본 학술지는 연구의 독창성, 학술적 엄밀성, 정책적 기여도를 기준으로 엄격한 동료 심사(Peer Review) 과정을 거쳐 게재 논문을 선정합니다.</p>
+      </div>
+
+      <div class="section-heading" style="margin-top:20px">최신호 수록 논문 <span class="dt">제26집 제3호 · 2025년 12월</span></div>
+      <table class="kci-table">
+        <thead><tr><th style="width:50px">순서</th><th>논문 제목</th><th style="width:160px">저자</th></tr></thead>
+        <tbody>
+          <tr><td style="text-align:center">1</td><td class="label">한국의 신도시 조성과정에 나타난 개발특성 요인 분석</td><td>강선준 · 박태원</td></tr>
+          <tr><td style="text-align:center">2</td><td class="label">정권별 정책변화가 서울시 하위 주택시장 가격의 시공간적 전이를 유발하는가?</td><td>전범석 · 전재범</td></tr>
+          <tr><td style="text-align:center">3</td><td class="label">기업형 임대주택 리츠의 주식 종류별 수익률 결정요인: 뉴스테이 사업으로부터의 증거</td><td>이정길 · 구한민 · 김갑성 · 윤동근</td></tr>
+          <tr><td style="text-align:center">4</td><td class="label">소규모 개인 기업의 영업권 감정평가에서 이전가능성 판단 지표설정</td><td>고현림</td></tr>
+          <tr><td style="text-align:center">5</td><td class="label">서울시 상권유형별 침체와 회복에 영향을 미친 지역적 요인 분석</td><td>강주헌 · 정상훈</td></tr>
+          <tr><td style="text-align:center">6</td><td class="label">아동복지정책의 제도화와 다중흐름모형: 도시행정과 지역거버넌스의 역할을 중심으로</td><td>전선하 · 최충익</td></tr>
+          <tr><td style="text-align:center">7</td><td class="label">Study on the Impact of School Choice on Commuting Distance in Seoul</td><td>Jung, Jaehun</td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right;margin-top:6px">
+        <a href="http://submissionkrepa.org/html/" target="_blank" class="jp-btn" style="display:inline-block">원문 검색 &rsaquo;</a>
+      </div>
+    </section>
+
+    <!-- ② 인용 현황 -->
+    <section id="sec-citation" class="content-section">
+      <h2 class="cs-heading">인용 현황</h2>
+
+      <div class="stat-summary-row">
+        <div class="summary-box"><span class="s-num">1.34</span><span class="s-label">사회과학 분야 IF (2024)</span></div>
+        <div class="summary-box"><span class="s-num">0.41</span><span class="s-label">사회과학 즉시성지수</span></div>
+        <div class="summary-box"><span class="s-num">14.83%</span><span class="s-label">사회과학 자기인용비율</span></div>
+        <div class="summary-box"><span class="s-num">970종</span><span class="s-label">사회과학 등재 학술지수</span></div>
+      </div>
+
+      <div class="section-heading">분야별 IF 비교 <span class="dt">부동산정책연구 소속 사회과학 강조</span></div>
+      <div class="chart-box">
+        <div class="chart-box-title">주제분류별 IF (막대: IF / 선: IF 자기인용 제외)</div>
+        <canvas id="jIfChart" height="120"></canvas>
+      </div>
+
+      <div class="section-heading" style="margin-top:16px">연도별 KCI 논문수 추이 <span class="dt">2015~2025</span></div>
+      <div class="chart-box">
+        <div class="chart-box-title">연도별 논문수 및 학술지수 추이</div>
+        <canvas id="jYearChart" height="120"></canvas>
+      </div>
+
+      <div class="section-heading" style="margin-top:16px">인용 지수 상세 <span class="dt">2024년 기준</span></div>
+      <table class="kci-table">
+        <thead>
+          <tr><th>주제분류</th><th>학술지수</th><th>총논문수</th><th>KCI 총피인용</th><th>IF</th><th>즉시성</th><th>IF(자기인용제외)</th><th>자기인용비율</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#e8f0fc;font-weight:bold">
+            <td class="label">사회과학 ★</td><td>1,047</td><td>54,152</td><td>72,639</td><td class="hl">1.34</td><td>0.41</td><td>1.14</td><td>14.83%</td>
+          </tr>
+          <tr><td class="label">예술체육학</td><td>169</td><td>14,050</td><td>14,283</td><td>1.02</td><td>0.35</td><td>0.81</td><td>20.37%</td></tr>
+          <tr><td class="label">복합학</td><td>161</td><td>14,272</td><td>13,808</td><td>0.97</td><td>0.33</td><td>0.80</td><td>17.46%</td></tr>
+          <tr><td class="label">인문학</td><td>658</td><td>34,140</td><td>23,851</td><td>0.70</td><td>0.22</td><td>0.60</td><td>14.39%</td></tr>
+          <tr><td class="label">농수해양학</td><td>88</td><td>8,782</td><td>4,742</td><td>0.54</td><td>0.17</td><td>0.32</td><td>40.43%</td></tr>
+          <tr><td class="label">자연과학</td><td>132</td><td>13,688</td><td>6,704</td><td>0.49</td><td>0.15</td><td>0.30</td><td>39.16%</td></tr>
+          <tr><td class="label">공학</td><td>261</td><td>41,237</td><td>19,209</td><td>0.47</td><td>0.15</td><td>0.24</td><td>47.42%</td></tr>
+          <tr><td class="label">의약학</td><td>372</td><td>28,588</td><td>10,969</td><td>0.38</td><td>0.12</td><td>0.26</td><td>33.47%</td></tr>
+          <tr class="total"><td class="label">전체 평균</td><td>2,888</td><td>208,909</td><td>166,205</td><td class="hl">0.80</td><td>0.26</td><td>0.62</td><td>22.17%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:#999;margin-top:6px">★ 《부동산정책연구》는 사회과학 분야 소속. 사회과학은 전체 분류 중 IF 1위입니다.</p>
+    </section>
+
+    <!-- ③ 논문 투고 안내 -->
+    <section id="sec-guide" class="content-section">
+      <h2 class="cs-heading">논문 투고 안내</h2>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <div class="gc-num">01</div>
+          <div class="gc-title">투고 자격</div>
+          <div class="gc-body">본 학회 회원이면 누구나 투고할 수 있습니다. 비회원은 입회 후 투고 가능합니다.</div>
+        </div>
+        <div class="guide-card">
+          <div class="gc-num">02</div>
+          <div class="gc-title">투고 분야</div>
+          <div class="gc-body">부동산 정책, 주거 정책, 토지 이용, 부동산 시장 분석, 부동산 금융, 부동산 법제 등 부동산 관련 전 분야</div>
+        </div>
+        <div class="guide-card">
+          <div class="gc-num">03</div>
+          <div class="gc-title">심사 절차</div>
+          <div class="gc-body">편집위원회 접수 → 1차 심사(형식) → 2차 심사(익명 동료심사, 3인) → 게재 판정 → 최종 교정</div>
+        </div>
+        <div class="guide-card">
+          <div class="gc-num">04</div>
+          <div class="gc-title">발행 일정</div>
+          <div class="gc-body">4월호: 3월 15일 마감<br>8월호: 7월 15일 마감<br>12월호: 11월 15일 마감</div>
+        </div>
+        <div class="guide-card">
+          <div class="gc-num">05</div>
+          <div class="gc-title">원고 형식</div>
+          <div class="gc-body">한글 또는 영문 작성 가능. 분량 A4 기준 20페이지 이내. 국문초록 및 영문초록 필수 포함</div>
+        </div>
+        <div class="guide-card">
+          <div class="gc-num">06</div>
+          <div class="gc-title">투고 방법</div>
+          <div class="gc-body">온라인 논문투고 시스템을 통해 제출. 이메일 투고 불가. 투고 후 접수 확인 이메일 발송</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <a href="http://submissionkrepa.org/html/" target="_blank" class="btn-primary" style="display:inline-block;padding:12px 36px;font-size:14px;background:#1a3a6b;color:#fff;border-radius:4px;">논문투고 시스템 바로가기 &rsaquo;</a>
+      </div>
+    </section>
+
+    <!-- ④ 편집위원회 -->
+    <section id="sec-editorial" class="content-section">
+      <h2 class="cs-heading">편집위원회</h2>
+
+      <div class="section-heading">편집위원회 <span class="dt">임기: 2025.01.01 ~ 2026.12.31</span></div>
+      <div class="eb-chief-box">
+        <div class="eb-role">편집위원장</div>
+        <div class="eb-chief-info">
+          <span class="eb-name">전재범</span>
+          <span class="eb-affil">강원대학교 교수</span>
+        </div>
+      </div>
+
+      <div class="section-heading" style="margin-top:16px">편집위원</div>
+      <div class="eb-region-grid">
+
+        <div class="eb-region">
+          <div class="eb-region-title">서울</div>
+          <table class="kci-table">
+            <thead><tr><th>성명</th><th>소속</th></tr></thead>
+            <tbody>
+              <tr><td class="label">고진수</td><td>광운대학교 교수</td></tr>
+              <tr><td class="label">김준형</td><td>명지대학교 교수</td></tr>
+              <tr><td class="label">김형규</td><td>홍익대학교 교수</td></tr>
+              <tr><td class="label">박동하</td><td>건국대학교 교수</td></tr>
+              <tr><td class="label">박윤미</td><td>서울대학교 교수</td></tr>
+              <tr><td class="label">우아영</td><td>한양대학교 교수</td></tr>
+              <tr><td class="label">원재웅</td><td>경희대학교 교수</td></tr>
+              <tr><td class="label">전희정</td><td>성균관대학교 교수</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="eb-region">
+          <div class="eb-region-title">경기·인천</div>
+          <table class="kci-table">
+            <thead><tr><th>성명</th><th>소속</th></tr></thead>
+            <tbody>
+              <tr><td class="label">고정희</td><td>대진대학교 교수</td></tr>
+              <tr><td class="label">김지환</td><td>한양대 ERICA 교수</td></tr>
+              <tr><td class="label">김희철</td><td>가천대학교 교수</td></tr>
+              <tr><td class="label">노승철</td><td>한신대학교 교수</td></tr>
+              <tr><td class="label">최광열</td><td>인하대학교 교수</td></tr>
+              <tr><td class="label">현동우</td><td>단국대학교 교수</td></tr>
+            </tbody>
+          </table>
+          <div class="eb-region-title" style="margin-top:10px">강원</div>
+          <table class="kci-table">
+            <thead><tr><th>성명</th><th>소속</th></tr></thead>
+            <tbody>
+              <tr><td class="label">강상준</td><td>강릉원주대학교 교수</td></tr>
+              <tr><td class="label">최충익</td><td>강원대학교 교수</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="eb-region">
+          <div class="eb-region-title">충청</div>
+          <table class="kci-table">
+            <thead><tr><th>성명</th><th>소속</th></tr></thead>
+            <tbody>
+              <tr><td class="label">강혁진</td><td>한국교통대학교 교수</td></tr>
+              <tr><td class="label">이삼수</td><td>LH 토지주택연구원</td></tr>
+            </tbody>
+          </table>
+          <div class="eb-region-title" style="margin-top:10px">대구·경북</div>
+          <table class="kci-table">
+            <thead><tr><th>성명</th><th>소속</th></tr></thead>
+            <tbody>
+              <tr><td class="label">김은정</td><td>계명대학교 교수</td></tr>
+              <tr><td class="label">김정섭</td><td>UNIST 교수</td></tr>
+            </tbody>
+          </table>
+          <div class="eb-region-title" style="margin-top:10px">전라·해외</div>
+          <table class="kci-table">
+            <thead><tr><th>성명</th><th>소속</th></tr></thead>
+            <tbody>
+              <tr><td class="label">김하영</td><td>전북대학교 교수</td></tr>
+              <tr><td class="label">성은영</td><td>목포대학교 교수</td></tr>
+              <tr><td class="label">이관옥</td><td>NUS 교수</td></tr>
+              <tr><td class="label">전범석</td><td>Texas Southern Univ. 교수</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="section-heading" style="margin-top:20px">연구윤리 규정 요약</div>
+      <div class="ethics-list">
+        <div class="ethics-item"><span class="ei-icon">&#10003;</span><span>연구 부정행위(위조·변조·표절)는 즉각 게재 취소 및 학회에 보고합니다.</span></div>
+        <div class="ethics-item"><span class="ei-icon">&#10003;</span><span>중복 게재 또는 이중 투고 논문은 접수를 거부합니다.</span></div>
+        <div class="ethics-item"><span class="ei-icon">&#10003;</span><span>심사위원은 이해충돌이 있는 논문의 심사를 거부해야 합니다.</span></div>
+        <div class="ethics-item"><span class="ei-icon">&#10003;</span><span>저자는 연구 결과를 정확하게 보고해야 하며, 데이터를 조작하지 않아야 합니다.</span></div>
+        <div class="ethics-item"><span class="ei-icon">&#10003;</span><span>편집위원회는 게재 결정에 있어 학술적 가치와 윤리성을 최우선으로 합니다.</span></div>
+      </div>
+      <a href="ethics.html" style="font-size:12px;color:#1a3a6b;display:inline-block;margin-top:10px">연구윤리규정 전문 보기 &rsaquo;</a>
+    </section>
+
+  </div><!-- /side-content -->
+</div><!-- /page-with-sidebar -->
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <p class="fl-name">한국부동산정책학회</p>
+        <p class="fl-en">Korea Real Estate Policy Association</p>
+      </div>
+      <div class="footer-info">
+        <p><span>주소</span> 서울특별시 동대문구 경희대로 26, 경희대학교 약학대학 318호(회기동)</p>
+        <p><span>전화</span> 070-5129-2979 &nbsp;&nbsp; <span>팩스</span> 070-000-0000</p>
+        <p><span>학술지</span> 부동산정책연구 (KCI 등재) &nbsp;&nbsp; <span>ISSN</span> 1229-7704 / 2799-4414</p>
+        <p><span>이메일</span> admin@krepa.org</p>
+      </div>
+    </div>
+    <div class="footer-logo-img-wrap">
+      <img src="logo/rlogo.png" alt="한국부동산정책학회" class="footer-logo-img">
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2024 한국부동산정책학회. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+Chart.defaults.font.family = "'Malgun Gothic','맑은 고딕',Arial,sans-serif";
+Chart.defaults.font.size = 11;
+var BLUE='#2a5298', BL='#3a6bc8', OR='#d05a00', GR='rgba(0,0,0,0.07)';
+
+new Chart(document.getElementById('jIfChart'), {
+  type:'bar',
+  data:{
+    labels:['사회과학★','예술체육','복합학','인문학','농수해양','자연과학','공학','의약학'],
+    datasets:[
+      {label:'IF(2년)',data:[1.34,1.02,0.97,0.70,0.54,0.49,0.47,0.38],
+        backgroundColor:['#e8b84b','#3a6bc8','#3a6bc8','#3a6bc8','#3a6bc8','#3a6bc8','#3a6bc8','#3a6bc8'],
+        borderWidth:0.5,order:1},
+      {label:'IF(자기인용제외)',data:[1.14,0.81,0.80,0.60,0.32,0.30,0.24,0.26],
+        type:'line',borderColor:OR,backgroundColor:'transparent',
+        pointRadius:3,pointBackgroundColor:OR,borderWidth:1.5,order:0}
+    ]
+  },
+  options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:10}}},
+    scales:{y:{beginAtZero:true,grid:{color:GR}},x:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('jYearChart'), {
+  type:'bar',
+  data:{
+    labels:['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+    datasets:[
+      {label:'논문수',data:[110202,109630,109878,111154,112835,113572,115568,113176,113459,114363,121618],
+        backgroundColor:BL,borderWidth:0.5,yAxisID:'y',order:1},
+      {label:'학술지수',data:[2421,2512,2562,2622,2710,2765,2842,2889,2932,2955,null],
+        type:'line',borderColor:OR,backgroundColor:'transparent',
+        pointRadius:3,pointBackgroundColor:OR,borderWidth:1.5,yAxisID:'y2',order:0}
+    ]
+  },
+  options:{responsive:true,plugins:{legend:{position:'top',labels:{boxWidth:10}}},
+    scales:{
+      y:{beginAtZero:false,min:100000,grid:{color:GR}},
+      y2:{position:'right',min:2000,grid:{display:false}},
+      x:{grid:{display:false}}
+    }}
+});
+
+// ── 스크롤 스파이 ──
+const sections = document.querySelectorAll('.content-section');
+const navLinks = document.querySelectorAll('#sideMenu a');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+
+// ── 클릭 시 부드러운 스크롤 ──
+navLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
+
+
+
